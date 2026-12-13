@@ -369,11 +369,6 @@
       font-size: 12.5px;
       color: #D1D5DB;
     }
-    .item-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
 
     /* Water Drawer */
     .water-drawer {
@@ -410,10 +405,11 @@
       border: 1px solid var(--border-strong);
       color: var(--text);
       border-radius: 13px;
-      padding: 12px;
-      font-size: 15px;
+      padding: 11px 12px;
+      font-size: 14.5px;
       outline: none;
     }
+    .input:focus { border-color: rgba(255,255,255,0.45); }
     .select option { background: #121216; color: #fff; }
     .row-2 {
       display: grid;
@@ -421,7 +417,7 @@
       gap: 8px;
     }
 
-    /* Cheat Grid */
+    /* Cheat Grid & Online Search */
     .cheat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -440,6 +436,83 @@
     .cheat-btn:active {
       background: rgba(239,68,68,0.2);
       border-color: rgba(239,68,68,0.45);
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .search-results {
+      margin-top: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .food-res {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .food-res:active {
+      background: rgba(56,189,248,0.16);
+      border-color: rgba(56,189,248,0.4);
+    }
+    .portion-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .grams-chips {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 10px;
+      flex-wrap: wrap;
+    }
+    .gram-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Camera Scanner */
+    .scanner-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border-strong);
+      display: none;
+    }
+    .scanner-wrap.open { display: block; }
+    .scanner-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scan-frame {
+      position: absolute;
+      inset: 24px 36px;
+      border: 2px solid rgba(56, 189, 248, 0.8);
+      border-radius: 12px;
+      box-shadow: 0 0 0 999px rgba(0,0,0,0.45);
+      pointer-events: none;
     }
 
     /* History Row */
@@ -512,7 +585,7 @@
     .sheet {
       width: 100%;
       max-width: 480px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       background: #101014;
       border: 1px solid var(--border-strong);
@@ -548,7 +621,6 @@
 
     <!-- TAB 1: СЕГОДНЯ -->
     <div id="tab-today" class="view active">
-      <!-- Main Status Card -->
       <div class="card">
         <div class="hero-top">
           <span id="phase-tag" class="phase-tag">ДЕФИЦИТ</span>
@@ -570,7 +642,7 @@
         <div class="tip-line" id="advice-line"></div>
       </div>
 
-      <!-- Cheat Alert (visible only when slipped up today) -->
+      <!-- Cheat Alert -->
       <div id="cheat-banner" class="alert-card" style="display:none;"></div>
 
       <!-- Train / Rest Toggle -->
@@ -579,7 +651,7 @@
         <button id="btn-rest" class="toggle-btn" onclick="setMode('rest')">День отдыха</button>
       </div>
 
-      <!-- 3 Simple Bars: Calories, Water, Carbs -->
+      <!-- 3 Simple Bars -->
       <div class="card">
         <div class="stat-row">
           <div class="stat-head">
@@ -605,14 +677,12 @@
           <div class="bar-bg"><div id="carb-bar" class="bar-fill" style="width:0%; background:var(--amber);"></div></div>
         </div>
 
-        <!-- Quick Water Buttons -->
         <div class="water-actions">
           <button class="btn btn-cyan btn-sm" style="flex:1;" onclick="addWater(250)">+250 мл воды</button>
           <button class="btn btn-sm" onclick="addWater(-250)">-250</button>
           <button class="btn btn-sm" onclick="toggleWaterDrawer()">По часам</button>
         </div>
 
-        <!-- Collapsible Hourly Water Schedule -->
         <div id="water-drawer" class="water-drawer">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:12px; color:var(--muted);">Расписание воды на день</span>
@@ -624,7 +694,7 @@
 
       <!-- Big Slip-up Button -->
       <button class="btn btn-red" style="margin-bottom:12px;" onclick="openCheat()">
-        Я сорвался / Съел лишнее — исправить диету
+        Я сорвался / Съел лишнее — найти продукт и исправить
       </button>
 
       <!-- Today Meals Checklist -->
@@ -708,7 +778,7 @@
     </div>
   </nav>
 
-  <!-- MODAL: CHEAT -->
+  <!-- MODAL: CHEAT + ONLINE PRODUCT & BARCODE SEARCH -->
   <div id="modal-cheat" class="modal" onclick="backdropClose(event, 'modal-cheat')">
     <div class="sheet">
       <div class="sheet-head">
@@ -716,18 +786,69 @@
         <button class="pill-btn" onclick="closeModal('modal-cheat')">Закрыть</button>
       </div>
 
+      <!-- Online Search & Barcode Scanner -->
+      <div class="search-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+          <span style="font-size:12px; font-weight:700; color:var(--cyan);">Онлайн-поиск по базе или штрихкоду</span>
+          <button class="btn btn-cyan btn-sm" onclick="toggleBarcodeScanner()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+            Сканер
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="online-query" class="input" placeholder="Название или цифры штрихкода..." onkeydown="if(event.key==='Enter') searchOnlineFood()" />
+          <button class="btn btn-white btn-sm" onclick="searchOnlineFood()">Найти</button>
+        </div>
+
+        <!-- Live Camera Preview -->
+        <div id="scanner-wrap" class="scanner-wrap">
+          <video id="scanner-video" playsinline muted></video>
+          <div class="scan-frame"></div>
+        </div>
+
+        <div id="search-status" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+        <div id="search-results" class="search-results"></div>
+
+        <!-- Selected Product Portion Picker -->
+        <div id="portion-panel" class="portion-panel" style="display:none;">
+          <div id="picked-food-title" style="font-size:13.5px; font-weight:700;"></div>
+          <div id="picked-food-100g" class="num" style="font-size:11.5px; color:var(--muted); margin-top:2px;"></div>
+          <div class="grams-chips">
+            <button class="gram-chip num" onclick="setGrams(50)">50 г</button>
+            <button class="gram-chip num" onclick="setGrams(100)">100 г</button>
+            <button class="gram-chip num" onclick="setGrams(150)">150 г</button>
+            <button class="gram-chip num" onclick="setGrams(250)">250 г</button>
+            <button class="gram-chip num" onclick="setGrams(500)">500 г/мл</button>
+          </div>
+          <div class="row-2" style="align-items:center;">
+            <div>
+              <label class="label">Сколько грамм / мл съел</label>
+              <input type="number" id="picked-grams" class="input num" value="100" oninput="updatePortionCalc()" />
+            </div>
+            <div>
+              <div id="portion-preview" class="num" style="font-size:12.5px; color:#FCA5A5; font-weight:600; padding-top:16px;"></div>
+            </div>
+          </div>
+          <button class="btn btn-red" style="margin-top:10px;" onclick="confirmOnlineFood()">Добавить и исправить диету</button>
+        </div>
+      </div>
+
+      <!-- Offline 1-tap Presets -->
+      <div class="label">Или быстрый выбор (работает без сети)</div>
       <div id="cheat-grid" class="cheat-grid"></div>
 
+      <!-- Manual fallback -->
       <div class="field">
-        <label class="label">Или напиши своё (примерно ккал)</label>
+        <label class="label">Вручную (если нет в поиске)</label>
         <div class="row-2">
-          <input type="text" id="c-name" class="input" placeholder="Булочка / сок" />
-          <input type="number" id="c-kcal" class="input num" placeholder="350 ккал" />
+          <input type="text" id="c-name" class="input" placeholder="Название" />
+          <input type="number" id="c-kcal" class="input num" placeholder="Ккал" />
         </div>
       </div>
       <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:12px; cursor:pointer;">
         <input type="checkbox" id="c-salt" style="width:17px; height:17px; accent-color:#EF4444;" />
-        <span>Было солёное / соусы (задержит воду)</span>
+        <span>Солёное / соусы (задержит воду)</span>
       </label>
       <button class="btn btn-red" onclick="addCustomCheat()">Пересчитать диету</button>
     </div>
@@ -781,9 +902,7 @@
       { name: 'Бургер', kcal: 540, carbs: 45, salt: true },
       { name: 'Картошка фри', kcal: 340, carbs: 42, salt: true },
       { name: 'Шоколадка', kcal: 280, carbs: 34, salt: false },
-      { name: 'Газировка 0.5 л', kcal: 210, carbs: 53, salt: false },
-      { name: 'Торт / сладкое', kcal: 420, carbs: 50, salt: false },
-      { name: 'Чипсы / снеки', kcal: 490, carbs: 46, salt: true }
+      { name: 'Газировка 0.5 л', kcal: 210, carbs: 53, salt: false }
     ];
 
     const MEATS = [
@@ -791,6 +910,11 @@
       { main: 'Филе индейки (180 г)', night: 'Творог 0–2% (180 г) или 4 яичных белка' },
       { main: 'Белая рыба (200 г)', night: 'Куриная грудка на гриле (170 г)' }
     ];
+
+    let onlineResultsCache = [];
+    let selectedFood = null;
+    let scanStream = null;
+    let scanTimer = null;
 
     function defaultWeighIn() {
       const d = new Date(Date.now() + 5 * 86400000);
@@ -920,16 +1044,17 @@
 
       let fixMsg = '';
       if (cheatKcal > 0) {
+        const lastItem = log.cheats[log.cheats.length - 1];
         const cut = Math.min(kcal - 1200, Math.round(cheatKcal * 0.65));
         kcal = Math.max(1200, kcal - cut);
         carb = Math.max(15, carb - Math.round(cheatCarbs * 0.8));
         if (hasSalt && hoursLeft > 30) {
           waterL = +(waterL + 0.8).toFixed(1);
           saltNote = '• соль 0 г (вымываем)';
-          fixMsg = `Срыв (+${cheatKcal} ккал): урезали ужин и углеводы до ${carb} г, добавили +0.8 л воды против соли.`;
+          fixMsg = `Учтено (${lastItem.name}, +${cheatKcal} ккал): урезали ужин и углеводы до ${carb} г, добавили +0.8 л воды против соли.`;
         } else {
           saltNote = '• соль 0 г';
-          fixMsg = `Срыв (+${cheatKcal} ккал): урезали остаток рациона и углеводы на день до ${carb} г.`;
+          fixMsg = `Учтено (${lastItem.name}, +${cheatKcal} ккал): урезали остаток рациона и углеводы на день до ${carb} г.`;
         }
       }
 
@@ -973,7 +1098,6 @@
       const log = getLog();
       const meals = getMeals(plan);
 
-      // Countdown
       const sec = Math.floor(plan.msLeft / 1000);
       const d = Math.floor(sec / 86400);
       const h = Math.floor((sec % 86400) / 3600);
@@ -992,7 +1116,6 @@
       const doneCut = Math.max(0, state.startWeight - plan.curW);
       document.getElementById('weight-bar').style.width = `${Math.min(100, Math.max(5, Math.round((doneCut / totalCut) * 100)))}%`;
 
-      // Cheat Banner
       const banner = document.getElementById('cheat-banner');
       if (plan.fixMsg) {
         banner.style.display = 'block';
@@ -1007,11 +1130,9 @@
         banner.style.display = 'none';
       }
 
-      // Mode buttons
       document.getElementById('btn-train').classList.toggle('active', state.dayMode === 'train');
       document.getElementById('btn-rest').classList.toggle('active', state.dayMode === 'rest');
 
-      // Consumed
       let eatenKcal = plan.cheatKcal;
       let eatenCarb = plan.cheatCarbs;
       meals.forEach(m => {
@@ -1039,7 +1160,6 @@
       document.getElementById('carb-bar').style.width = `${Math.min(100, Math.round((eatenCarb / Math.max(1, plan.carb)) * 100))}%`;
       document.getElementById('carb-bar').style.background = eatenCarb > plan.carb ? 'var(--red)' : 'var(--amber)';
 
-      // Meals
       document.getElementById('meals-box').innerHTML = meals.map(m => {
         const done = log.mealsDone.includes(m.id);
         return `
@@ -1053,7 +1173,6 @@
         `;
       }).join('');
 
-      // Water slots
       const slotsBox = document.getElementById('water-slots-box');
       if (!log.waterSlots || !log.waterSlots.length) {
         slotsBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Нажми «Обновить часы», чтобы разбить воду на порции.</div>`;
@@ -1069,9 +1188,8 @@
         `).join('');
       }
 
-      // Weight Tab
-      const h = new Date().getHours();
-      document.getElementById('w-period').value = h < 15 ? 'morning' : 'evening';
+      const hNow = new Date().getHours();
+      document.getElementById('w-period').value = hNow < 15 ? 'morning' : 'evening';
       document.getElementById('drift-badge').textContent = `Отвес за ночь: ~${nightDrift().toFixed(2)} кг`;
       const sortedW = [...state.weights].sort((a, b) => b.date.localeCompare(a.date));
       document.getElementById('weight-list').innerHTML = sortedW.map(w => `
@@ -1087,7 +1205,6 @@
         </div>
       `).join('');
 
-      // Recovery Tab
       document.getElementById('gap-label').textContent = `через ${state.fightGapHours} ч`;
       const startBox = document.getElementById('rec-start-box');
       const runBox = document.getElementById('rec-running-box');
@@ -1174,7 +1291,15 @@
       }
     }
 
+    /* Online Open Food Facts Search + Barcode Scanner */
     function openCheat() {
+      selectedFood = null;
+      onlineResultsCache = [];
+      document.getElementById('search-results').innerHTML = '';
+      document.getElementById('search-status').textContent = '';
+      document.getElementById('portion-panel').style.display = 'none';
+      document.getElementById('online-query').value = '';
+
       document.getElementById('cheat-grid').innerHTML = CHEATS.map((c, i) => `
         <button class="cheat-btn" onclick="pickCheat(${i})">
           <div style="font-weight:600; font-size:13px;">${c.name}</div>
@@ -1182,6 +1307,153 @@
         </button>
       `).join('');
       document.getElementById('modal-cheat').classList.add('open');
+    }
+
+    async function searchOnlineFood(overrideQuery) {
+      const q = (overrideQuery || document.getElementById('online-query').value).trim();
+      if (!q) return;
+
+      const statusEl = document.getElementById('search-status');
+      const resEl = document.getElementById('search-results');
+      document.getElementById('portion-panel').style.display = 'none';
+      statusEl.textContent = 'Ищем в базе продуктов...';
+      resEl.innerHTML = '';
+
+      try {
+        const isBarcode = /^\d{8,14}$/.test(q);
+        let items = [];
+
+        if (isBarcode) {
+          const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${q}.json?fields=product_name,product_name_ru,brands,nutriments`);
+          const data = await r.json();
+          if (data.status === 1 && data.product) items = [data.product];
+        } else {
+          const url = `https://ru.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=7&fields=product_name,product_name_ru,brands,nutriments`;
+          const r = await fetch(url);
+          const data = await r.json();
+          items = data.products || [];
+        }
+
+        onlineResultsCache = items
+          .map(p => {
+            const n = p.nutriments || {};
+            const kcal100 = Math.round(n['energy-kcal_100g'] || n['energy-kcal'] || (n.energy_100g ? n.energy_100g / 4.184 : 0));
+            const carbs100 = +(n.carbohydrates_100g || 0).toFixed(1);
+            const salt100 = +(n.salt_100g || (n.sodium_100g ? n.sodium_100g * 2.5 : 0)).toFixed(2);
+            const title = (p.product_name_ru || p.product_name || 'Продукт').trim();
+            const brand = p.brands ? ` (${p.brands.split(',')[0]})` : '';
+            return { title: title + brand, kcal100, carbs100, salt100 };
+          })
+          .filter(x => x.kcal100 > 0);
+
+        if (!onlineResultsCache.length) {
+          statusEl.textContent = 'Ничего не нашлось. Попробуй другое слово или впиши ккал вручную ниже.';
+          return;
+        }
+
+        statusEl.textContent = `Найдено: ${onlineResultsCache.length}. Выбери продукт:`;
+        resEl.innerHTML = onlineResultsCache.map((item, idx) => `
+          <div class="food-res" onclick="selectOnlineFood(${idx})">
+            <div style="font-size:13px; font-weight:600;">${item.title}</div>
+            <div class="num" style="font-size:11.5px; color:var(--muted); margin-top:2px;">
+              На 100 г: <strong style="color:var(--text);">${item.kcal100} ккал</strong> • Угли: ${item.carbs100} г ${item.salt100 >= 0.8 ? '• <span style="color:#FCA5A5;">Солёный</span>' : ''}
+            </div>
+          </div>
+        `).join('');
+
+        if (onlineResultsCache.length === 1) selectOnlineFood(0);
+      } catch (err) {
+        statusEl.textContent = 'Нет интернета или база временно недоступна. Используй быстрые кнопки ниже.';
+      }
+    }
+
+    function selectOnlineFood(idx) {
+      selectedFood = onlineResultsCache[idx];
+      if (!selectedFood) return;
+      document.getElementById('portion-panel').style.display = 'block';
+      document.getElementById('picked-food-title').textContent = selectedFood.title;
+      document.getElementById('picked-food-100g').textContent = `В 100 г: ${selectedFood.kcal100} ккал • ${selectedFood.carbs100} г углеводов`;
+      document.getElementById('picked-grams').value = 100;
+      updatePortionCalc();
+    }
+
+    function setGrams(g) {
+      document.getElementById('picked-grams').value = g;
+      updatePortionCalc();
+    }
+
+    function updatePortionCalc() {
+      if (!selectedFood) return;
+      const g = Math.max(1, parseFloat(document.getElementById('picked-grams').value) || 0);
+      const mult = g / 100;
+      const kcal = Math.round(selectedFood.kcal100 * mult);
+      const carbs = Math.round(selectedFood.carbs100 * mult);
+      const salt = (selectedFood.salt100 * mult) >= 0.7;
+      document.getElementById('portion-preview').textContent = `+${kcal} ккал • +${carbs} г угл${salt ? ' • соль' : ''}`;
+    }
+
+    function confirmOnlineFood() {
+      if (!selectedFood) return;
+      const g = Math.max(1, parseFloat(document.getElementById('picked-grams').value) || 100);
+      const mult = g / 100;
+      const kcal = Math.round(selectedFood.kcal100 * mult);
+      const carbs = Math.round(selectedFood.carbs100 * mult);
+      const salt = (selectedFood.salt100 * mult) >= 0.7;
+
+      getLog().cheats.push({
+        name: `${selectedFood.title} (${g} г)`,
+        kcal,
+        carbs,
+        salt
+      });
+      save();
+      closeModal('modal-cheat');
+      render();
+    }
+
+    async function toggleBarcodeScanner() {
+      const wrap = document.getElementById('scanner-wrap');
+      const statusEl = document.getElementById('search-status');
+
+      if (wrap.classList.contains('open')) {
+        stopBarcodeScanner();
+        return;
+      }
+
+      if (!('BarcodeDetector' in window)) {
+        statusEl.textContent = 'Автосканер камеры не поддерживается этим браузером — просто введи цифры штрихкода с упаковки в строку поиска.';
+        return;
+      }
+
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const video = document.getElementById('scanner-video');
+        video.srcObject = scanStream;
+        await video.play();
+        wrap.classList.add('open');
+        statusEl.textContent = 'Наведи камеру на штрихкод упаковки...';
+
+        const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+        scanTimer = setInterval(async () => {
+          try {
+            const codes = await detector.detect(video);
+            if (codes && codes.length) {
+              const code = codes[0].rawValue;
+              document.getElementById('online-query').value = code;
+              stopBarcodeScanner();
+              searchOnlineFood(code);
+            }
+          } catch {}
+        }, 450);
+      } catch {
+        statusEl.textContent = 'Нет доступа к камере. Введи цифры штрихкода вручную в поле выше.';
+      }
+    }
+
+    function stopBarcodeScanner() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+      document.getElementById('scanner-wrap').classList.remove('open');
     }
 
     function pickCheat(i) {
@@ -1271,7 +1543,10 @@
       save(); closeModal('modal-settings'); render();
     }
 
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      if (id === 'modal-cheat') stopBarcodeScanner();
+      document.getElementById(id).classList.remove('open');
+    }
     function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
     render();
