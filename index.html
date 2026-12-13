@@ -7,30 +7,23 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>WEIGHT CUT // PRO</title>
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Weight Cut Pro","short_name":"WeightCut","start_url":".","display":"standalone","background_color":"#000000","theme_color":"#000000"}' />
+  <title>WEIGHT CUT</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Weight Cut","short_name":"WeightCut","start_url":".","display":"standalone","background_color":"#000000","theme_color":"#000000"}' />
   <style>
     :root {
       --bg: #000000;
-      --glass: rgba(18, 18, 22, 0.68);
-      --glass-strong: rgba(24, 24, 30, 0.85);
-      --glass-hover: rgba(34, 34, 42, 0.78);
+      --glass: rgba(18, 18, 22, 0.72);
+      --glass-soft: rgba(255, 255, 255, 0.04);
       --border: rgba(255, 255, 255, 0.09);
-      --border-light: rgba(255, 255, 255, 0.16);
-      --text: #F4F4F6;
-      --text-muted: #8E8E98;
-      --text-dim: #5A5A64;
-      --accent-green: #22C55E;
-      --accent-green-bg: rgba(34, 197, 94, 0.14);
-      --accent-red: #EF4444;
-      --accent-red-bg: rgba(239, 68, 68, 0.15);
-      --accent-amber: #F59E0B;
-      --accent-amber-bg: rgba(245, 158, 11, 0.15);
-      --accent-cyan: #38BDF8;
-      --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --muted: #8E8E98;
+      --green: #22C55E;
+      --red: #EF4444;
+      --amber: #F59E0B;
+      --cyan: #38BDF8;
       --radius: 22px;
-      --radius-sm: 14px;
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
     }
 
     * {
@@ -41,16 +34,15 @@
     }
 
     html, body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
       line-height: 1.4;
+      overflow-x: hidden;
     }
 
-    /* Ambient Liquid Glass Light Orbs on Pure Black */
-    .ambient-bg {
+    .ambient {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -60,222 +52,193 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.22;
+      filter: blur(95px);
+      opacity: 0.2;
     }
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
-      top: -80px;
-      right: -60px;
-    }
-    .orb-2 {
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
-      bottom: 12%;
-      left: -110px;
-    }
-    .orb-3 {
+    .orb-a {
       width: 260px;
       height: 260px;
-      background: radial-gradient(circle, rgba(239,68,68,0.14) 0%, transparent 70%);
-      top: 42%;
-      right: -90px;
+      background: radial-gradient(circle, rgba(255,255,255,0.24) 0%, transparent 70%);
+      top: -70px;
+      right: -50px;
+    }
+    .orb-b {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 70%);
+      bottom: 10%;
+      left: -90px;
     }
 
-    .app-container {
+    .wrap {
       position: relative;
       z-index: 1;
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 14px 14px calc(92px + var(--safe-bottom));
+      padding: 14px 14px calc(86px + var(--safe-bottom));
     }
 
-    /* Liquid Glass Card */
-    .glass-card {
+    .card {
       background: var(--glass);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 12px;
     }
 
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.05);
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 2px 12px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+    .app-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pill-btn {
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 500;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
+    .pill-btn:active { transform: scale(0.96); }
 
-    /* Top Bar */
-    .topbar {
+    /* Hero Card */
+    .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 2px 12px;
+      margin-bottom: 12px;
     }
-    .brand {
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .phase-tag.warn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #FCA5A5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .phase-tag.ok {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86EFAC;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .time-left {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-main {
       display: flex;
-      align-items: center;
-      gap: 9px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--text);
-      box-shadow: 0 0 12px rgba(255,255,255,0.7);
+    .big-weight {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
-    .brand-title {
+    .big-weight span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .goal-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .remain-pill {
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .icon-btn {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .icon-btn:active {
-      transform: scale(0.94);
-      background: var(--glass-hover);
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border-strong);
     }
 
-    /* Typography & Numbers */
-    .num {
-      font-variant-numeric: tabular-nums;
+    .bar-bg {
+      width: 100%;
+      height: 7px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
     }
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 600;
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #fff;
+      transition: width 0.3s ease;
     }
 
-    /* Status Colors */
-    .status-green { color: var(--accent-green); background: var(--accent-green-bg); border-color: rgba(34,197,94,0.28); }
-    .status-amber { color: var(--accent-amber); background: var(--accent-amber-bg); border-color: rgba(245,158,11,0.28); }
-    .status-red { color: var(--accent-red); background: var(--accent-red-bg); border-color: rgba(239,68,68,0.3); }
-    .status-cyan { color: var(--accent-cyan); background: var(--accent-cyan-bg); border-color: rgba(56,189,248,0.28); }
+    .tip-line {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: #D1D5DB;
+    }
 
-    /* Hero Countdown & Weight */
-    .countdown-row {
+    /* Alert Banner */
+    .alert-card {
+      background: rgba(239, 68, 68, 0.11);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #FEE2E2;
+    }
+    .alert-head {
+      font-weight: 700;
+      color: #FCA5A5;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .countdown-timer {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 10px;
-    }
-    .weight-hero-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 0 12px;
-    }
-    .weight-box {
-      display: flex;
-      flex-direction: column;
-    }
-    .weight-box.right {
-      text-align: right;
-      align-items: flex-end;
-    }
-    .weight-val {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .weight-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-    .delta-badge {
-      padding: 7px 12px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      border: 1px solid var(--border-light);
-      background: rgba(255,255,255,0.06);
-      text-align: center;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.6), #ffffff);
-      transition: width 0.35s ease;
-    }
-
-    .meta-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .meta-item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-    .meta-item-label {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .meta-item-val {
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    /* Segmented Toggle */
-    .segmented {
+    /* Day Toggle */
+    .toggle-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: rgba(255,255,255,0.04);
@@ -284,59 +247,50 @@
       padding: 3px;
       margin-bottom: 12px;
     }
-    .seg-btn {
+    .toggle-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      font-size: 12px;
+      color: var(--muted);
+      font-size: 13px;
       font-weight: 600;
-      padding: 9px 8px;
+      padding: 9px;
       border-radius: 11px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-    .seg-btn.active {
+    .toggle-btn.active {
       background: rgba(255,255,255,0.12);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
-    /* Macros Grid */
-    .macros-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    /* Simple Progress Rows */
+    .stat-row {
+      margin-bottom: 13px;
     }
-    .macro-card {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .macro-head {
+    .stat-row:last-child { margin-bottom: 0; }
+    .stat-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 13.5px;
       margin-bottom: 6px;
     }
-    .macro-numbers {
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .macro-numbers span {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-muted);
+    .stat-label { font-weight: 600; }
+    .stat-val { color: var(--muted); font-size: 13px; }
+    .stat-val strong { color: var(--text); }
+
+    /* Water Quick Bar */
+    .water-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
     }
 
     /* Buttons */
     .btn {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border-light);
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border-strong);
       background: rgba(255,255,255,0.09);
       color: var(--text);
       font-size: 14px;
@@ -345,70 +299,32 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.14s ease, background 0.14s ease;
+      gap: 7px;
     }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-primary {
-      background: #F4F4F6;
-      color: #000000;
-      border-color: #FFFFFF;
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.38);
-      color: #FCA5A5;
-    }
-    .btn-cyan {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: #7DD3FC;
-    }
-    .btn-green {
-      background: rgba(34, 197, 94, 0.16);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86EFAC;
-    }
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 12px;
-      width: auto;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-white { background: #F5F5F7; color: #000; border-color: #fff; }
+    .btn-red { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.38); color: #FCA5A5; }
+    .btn-cyan { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.34); color: #7DD3FC; }
+    .btn-green { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.35); color: #86EFAC; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 11px; width: auto; }
 
-    /* Alert / Correction Banner */
-    .correction-box {
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+    /* Checklist Items */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
-    .correction-title {
+    .section-title {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #FCA5A5;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .correction-list {
-      font-size: 12.5px;
-      color: #E5E7EB;
-      padding-left: 16px;
-    }
-    .correction-list li {
-      margin-bottom: 3px;
+      letter-spacing: 0.07em;
+      color: var(--muted);
     }
 
-    /* Meal Items */
-    .meal-item {
-      background: rgba(255,255,255,0.03);
+    .check-card {
+      background: var(--glass-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
@@ -417,66 +333,102 @@
       align-items: flex-start;
       gap: 11px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .meal-item.done {
-      opacity: 0.55;
+    .check-card:last-child { margin-bottom: 0; }
+    .check-card.done {
+      opacity: 0.5;
       border-color: rgba(34, 197, 94, 0.3);
     }
-    .check-circle {
+    .circle {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid var(--border-light);
+      border: 1.5px solid var(--border-strong);
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
     }
-    .meal-item.done .check-circle,
-    .water-slot.done .check-circle,
-    .rec-step.done .check-circle {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
+    .check-card.done .circle {
+      background: var(--green);
+      border-color: var(--green);
       color: #000;
     }
-    .meal-body {
-      flex: 1;
+    .water-item.done .circle {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #000;
     }
-    .meal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 3px;
-    }
-    .meal-title {
-      font-size: 13.5px;
+    .item-title {
+      font-size: 14px;
       font-weight: 600;
+      margin-bottom: 2px;
     }
-    .meal-kcal {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .meal-desc {
+    .item-desc {
       font-size: 12.5px;
       color: #D1D5DB;
     }
-    .meal-macros {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .item-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    /* Cheat Food Quick Grid */
+    /* Water Drawer */
+    .water-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .water-drawer.open { display: block; }
+    .water-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .water-item.done { opacity: 0.5; }
+
+    /* Forms */
+    .field { margin-bottom: 11px; }
+    .label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input, .select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    .select option { background: #121216; color: #fff; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Cheat Grid */
     .cheat-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .cheat-chip {
+    .cheat-btn {
       background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -484,1509 +436,846 @@
       text-align: left;
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .cheat-chip:active {
-      background: rgba(239, 68, 68, 0.18);
-      border-color: rgba(239, 68, 68, 0.45);
-    }
-    .cheat-chip-name {
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-    .cheat-chip-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .salt-tag {
-      color: #FCA5A5;
-      font-weight: 600;
+    .cheat-btn:active {
+      background: rgba(239,68,68,0.2);
+      border-color: rgba(239,68,68,0.45);
     }
 
-    /* Inputs */
-    .form-group {
-      margin-bottom: 11px;
-    }
-    .form-label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-    .input, .select {
-      width: 100%;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border-light);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 11px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-    .input:focus, .select:focus {
-      border-color: rgba(255,255,255,0.45);
-    }
-    .select option {
-      background: #121216;
-      color: #F4F4F6;
-    }
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text);
-      cursor: pointer;
-      padding: 4px 0;
-    }
-    .checkbox-row input {
-      width: 17px;
-      height: 17px;
-      accent-color: #EF4444;
-    }
-
-    /* Water Schedule */
-    .water-slot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 7px;
-      cursor: pointer;
-    }
-    .water-slot.done {
-      opacity: 0.55;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-    .water-slot.done .check-circle {
-      background: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-    }
-    .water-time {
-      font-size: 13px;
-      font-weight: 700;
-      width: 54px;
-    }
-    .water-amount {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--accent-cyan);
-    }
-    .water-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* Weight Chart & History */
-    .chart-wrap {
-      width: 100%;
-      height: 175px;
-      margin: 8px 0 4px;
-    }
-    .history-row {
+    /* History Row */
+    .hist-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 10px;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
-      font-size: 13px;
+      font-size: 13.5px;
     }
-    .history-row:last-child {
-      border-bottom: none;
-    }
+    .hist-row:last-child { border-bottom: none; }
 
-    /* Bottom Navigation */
-    .bottom-nav {
+    /* Bottom Nav (3 Tabs) */
+    .nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 50;
-      background: rgba(12, 12, 15, 0.82);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      z-index: 40;
+      background: rgba(10, 10, 13, 0.85);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
-      padding: 8px 6px calc(8px + var(--safe-bottom));
+      padding: 8px 12px calc(8px + var(--safe-bottom));
     }
-    .nav-inner {
-      max-width: 520px;
+    .nav-grid {
+      max-width: 480px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
-    .nav-btn {
+    .nav-tab {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 4px;
-      padding: 6px 2px;
-      border-radius: 12px;
-      font-size: 10.5px;
-      font-weight: 600;
       cursor: pointer;
-      transition: color 0.15s ease, background 0.15s ease;
     }
-    .nav-btn.active {
+    .nav-tab.active {
       color: var(--text);
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
     }
 
-    /* Views & Modal */
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-      animation: fadeIn 0.18s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .modal-backdrop {
+    /* Modal */
+    .modal {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-sheet {
+    .modal.open { display: flex; }
+    .sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       max-height: 88vh;
       overflow-y: auto;
       background: #101014;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border-strong);
       border-radius: 24px;
       padding: 18px 16px calc(18px + var(--safe-bottom));
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.9);
     }
-    .modal-header {
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
     }
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .tip-card {
-      font-size: 12.5px;
-      color: #D1D5DB;
-      background: rgba(255,255,255,0.035);
-      border-left: 2.5px solid var(--text);
-      padding: 10px 12px;
-      border-radius: 0 12px 12px 0;
-      margin-top: 10px;
-    }
   </style>
 </head>
 <body>
-  <div class="ambient-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="ambient">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
   </div>
 
-  <div class="app-container">
+  <div class="wrap">
     <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-dot"></div>
-        <div class="brand-title">Weight Cut</div>
+    <div class="header">
+      <div class="title-wrap">
+        <div class="dot"></div>
+        <div class="app-name">Weight Cut</div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="icon-btn" onclick="openCheatModal()" title="Записать срыв">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </button>
-        <button class="icon-btn" onclick="openSettingsModal()" title="Параметры сгонки">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-    </header>
+      <button class="pill-btn" onclick="openSettings()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Цель и дата
+      </button>
+    </div>
 
-    <!-- VIEW 1: DASHBOARD -->
-    <section id="view-dash" class="view active">
-      <!-- Active Cheat Correction Banner -->
-      <div id="dash-correction-banner" class="correction-box" style="display:none;"></div>
-
-      <!-- Hero Card -->
-      <div class="glass-card">
-        <div class="countdown-row">
-          <span id="phase-badge" class="glass-pill status-cyan">ФАЗА 1: ДЕФИЦИТ</span>
-          <span id="countdown-display" class="countdown-timer num">04д 18ч 20м</span>
+    <!-- TAB 1: СЕГОДНЯ -->
+    <div id="tab-today" class="view active">
+      <!-- Main Status Card -->
+      <div class="card">
+        <div class="hero-top">
+          <span id="phase-tag" class="phase-tag">ДЕФИЦИТ</span>
+          <span id="countdown" class="time-left num">4д 18ч до весов</span>
         </div>
 
-        <div class="weight-hero-grid">
-          <div class="weight-box">
-            <span class="section-label" style="margin-bottom:2px;">Текущий</span>
-            <div class="weight-val num" id="dash-current-weight">63.2 <span style="font-size:15px;font-weight:500;color:var(--text-muted);">кг</span></div>
-            <div class="weight-sub" id="dash-pace-status">В графике сгонки</div>
-          </div>
-
-          <div class="delta-badge num" id="dash-delta-badge">-3.2 кг</div>
-
-          <div class="weight-box right">
-            <span class="section-label" style="margin-bottom:2px;">Лимит</span>
-            <div class="weight-val num" id="dash-target-weight">60.0 <span style="font-size:15px;font-weight:500;color:var(--text-muted);">кг</span></div>
-            <div class="weight-sub" id="dash-fight-gap-label">Бои через 2 ч</div>
-          </div>
-        </div>
-
-        <div class="progress-track">
-          <div id="weight-progress-fill" class="progress-fill" style="width: 35%;"></div>
-        </div>
-
-        <div class="meta-strip">
-          <div class="meta-item">
-            <div class="meta-item-label">Ожидаемый ночной отвес</div>
-            <div class="meta-item-val num" id="dash-night-drift">~0.55 кг за сон</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-item-label">Нужно скидывать в сутки</div>
-            <div class="meta-item-val num" id="dash-daily-rate">0.64 кг / сут</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Training vs Rest Switch -->
-      <div class="segmented">
-        <button id="mode-train-btn" class="seg-btn active" onclick="setDayMode('train')">Тренировка / Зал</button>
-        <button id="mode-rest-btn" class="seg-btn" onclick="setDayMode('rest')">День отдыха</button>
-      </div>
-
-      <!-- Today Targets Card -->
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-label" style="margin:0;">Норма на сегодня (с учётом коррекций)</div>
-          <span id="salt-rule-pill" class="glass-pill" style="font-size:11px;">Соль: умеренно</span>
-        </div>
-
-        <div class="macros-grid">
-          <div class="macro-card">
-            <div class="macro-head">
-              <span>Калории</span>
-              <span id="kcal-pct" class="num">0%</span>
-            </div>
-            <div class="macro-numbers num" id="macro-kcal">0 <span>/ 1750 ккал</span></div>
-            <div class="progress-track"><div id="bar-kcal" class="progress-fill" style="width:0%"></div></div>
-          </div>
-
-          <div class="macro-card">
-            <div class="macro-head">
-              <span>Вода</span>
-              <span id="water-pct" class="num">0%</span>
-            </div>
-            <div class="macro-numbers num" style="color:var(--accent-cyan);" id="macro-water">0.0 <span>/ 3.5 л</span></div>
-            <div class="progress-track"><div id="bar-water" class="progress-fill" style="width:0%; background:var(--accent-cyan);"></div></div>
-          </div>
-
-          <div class="macro-card">
-            <div class="macro-head">
-              <span>Белок</span>
-              <span id="prot-pct" class="num">0%</span>
-            </div>
-            <div class="macro-numbers num" id="macro-prot">0 <span>/ 138 г</span></div>
-            <div class="progress-track"><div id="bar-prot" class="progress-fill" style="width:0%; background:var(--accent-green);"></div></div>
-          </div>
-
-          <div class="macro-card">
-            <div class="macro-head">
-              <span>Углеводы</span>
-              <span id="carb-pct" class="num">0%</span>
-            </div>
-            <div class="macro-numbers num" id="macro-carb">0 <span>/ 110 г</span></div>
-            <div class="progress-track"><div id="bar-carb" class="progress-fill" style="width:0%; background:var(--accent-amber);"></div></div>
-          </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:12px;">
-          <button class="btn btn-danger" onclick="openCheatModal()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            Нарушил диету
-          </button>
-          <button class="btn btn-cyan" onclick="switchTab('water')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-            График воды
-          </button>
-        </div>
-      </div>
-
-      <!-- Phase Strategy Tip -->
-      <div class="glass-card">
-        <div class="section-label">Тактика на текущем этапе</div>
-        <div id="dash-strategy-text" style="font-size:13px; color:#E5E7EB;"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: DIET & CHEATS -->
-    <section id="view-diet" class="view">
-      <div id="diet-correction-banner" class="correction-box" style="display:none;"></div>
-
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-label" style="margin:0;">План питания на день</div>
-          <button class="btn btn-sm" onclick="cycleProteinVariant()">Сменить белок</button>
-        </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-          Нажимай на приём пищи, когда поел. При срыве ужин и перекусы автоматически урезаются.
-        </p>
-        <div id="meal-list"></div>
-      </div>
-
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <div class="section-label" style="margin:0;">Срывы и нарушения сегодня</div>
-          <button class="btn btn-danger btn-sm" onclick="openCheatModal()">+ Записать срыв</button>
-        </div>
-        <div id="cheat-history-list"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: WATER SCHEDULE -->
-    <section id="view-water" class="view">
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div class="section-label" style="margin:0;">Почасовой график воды</div>
-          <span class="glass-pill status-cyan num" id="water-header-total">0.0 / 3.5 л</span>
-        </div>
-
-        <div class="input-row" style="margin-bottom:10px;">
+        <div class="hero-main">
           <div>
-            <label class="form-label">Подъём</label>
-            <input type="time" id="water-wake" class="input num" value="07:30" />
+            <div class="big-weight num" id="cur-weight">63.2 <span>кг</span></div>
+            <div class="goal-text num" id="goal-line">Лимит: 60.0 кг • Ночной отвес ~0.55 кг</div>
+          </div>
+          <div class="remain-pill num" id="remain-pill">-3.2 кг</div>
+        </div>
+
+        <div class="bar-bg">
+          <div id="weight-bar" class="bar-fill" style="width: 30%;"></div>
+        </div>
+
+        <div class="tip-line" id="advice-line"></div>
+      </div>
+
+      <!-- Cheat Alert (visible only when slipped up today) -->
+      <div id="cheat-banner" class="alert-card" style="display:none;"></div>
+
+      <!-- Train / Rest Toggle -->
+      <div class="toggle-row">
+        <button id="btn-train" class="toggle-btn active" onclick="setMode('train')">День с тренировкой</button>
+        <button id="btn-rest" class="toggle-btn" onclick="setMode('rest')">День отдыха</button>
+      </div>
+
+      <!-- 3 Simple Bars: Calories, Water, Carbs -->
+      <div class="card">
+        <div class="stat-row">
+          <div class="stat-head">
+            <span class="stat-label">Калории (белок ~<span id="prot-target" class="num">135</span> г)</span>
+            <span class="stat-val num" id="kcal-text"><strong>0</strong> / 1750 ккал</span>
+          </div>
+          <div class="bar-bg"><div id="kcal-bar" class="bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-head">
+            <span class="stat-label" style="color:var(--cyan);">Вода</span>
+            <span class="stat-val num" id="water-text"><strong>0.0</strong> / 3.5 л</span>
+          </div>
+          <div class="bar-bg"><div id="water-bar" class="bar-fill" style="width:0%; background:var(--cyan);"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-head">
+            <span class="stat-label" style="color:var(--amber);">Углеводы <span id="salt-note" style="font-weight:400; color:var(--muted);">• без соли</span></span>
+            <span class="stat-val num" id="carb-text"><strong>0</strong> / 110 г</span>
+          </div>
+          <div class="bar-bg"><div id="carb-bar" class="bar-fill" style="width:0%; background:var(--amber);"></div></div>
+        </div>
+
+        <!-- Quick Water Buttons -->
+        <div class="water-actions">
+          <button class="btn btn-cyan btn-sm" style="flex:1;" onclick="addWater(250)">+250 мл воды</button>
+          <button class="btn btn-sm" onclick="addWater(-250)">-250</button>
+          <button class="btn btn-sm" onclick="toggleWaterDrawer()">По часам</button>
+        </div>
+
+        <!-- Collapsible Hourly Water Schedule -->
+        <div id="water-drawer" class="water-drawer">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; color:var(--muted);">Расписание воды на день</span>
+            <button class="btn btn-sm" onclick="buildWaterSlots()">Обновить часы</button>
+          </div>
+          <div id="water-slots-box"></div>
+        </div>
+      </div>
+
+      <!-- Big Slip-up Button -->
+      <button class="btn btn-red" style="margin-bottom:12px;" onclick="openCheat()">
+        Я сорвался / Съел лишнее — исправить диету
+      </button>
+
+      <!-- Today Meals Checklist -->
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">Что есть сегодня (отмечай тапом)</span>
+          <button class="btn btn-sm" onclick="nextProtein()">Сменить мясо</button>
+        </div>
+        <div id="meals-box"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ВЕС -->
+    <div id="tab-weight" class="view">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">Записать взвешивание</div>
+        <div class="row-2" style="margin-bottom:10px;">
+          <div>
+            <label class="label">Вес сейчас (кг)</label>
+            <input type="number" step="0.05" id="w-input" class="input num" placeholder="62.50" />
           </div>
           <div>
-            <label class="form-label">Стоп-вода (отбой / сгонка)</label>
-            <input type="time" id="water-sleep" class="input num" value="21:30" />
+            <label class="label">Когда замер</label>
+            <select id="w-period" class="select">
+              <option value="morning">Утро натощак</option>
+              <option value="evening">Вечер перед сном</option>
+            </select>
           </div>
         </div>
-
-        <div style="display:grid; grid-template-columns: 1fr auto auto; gap:6px; margin-bottom:12px;">
-          <button class="btn btn-cyan" onclick="generateWaterSchedule()">Сгенерировать график</button>
-          <button class="btn btn-sm" onclick="addQuickWater(200)">+200 мл</button>
-          <button class="btn btn-sm" onclick="addQuickWater(-200)">-200</button>
-        </div>
-
-        <div id="water-schedule-list"></div>
-
-        <div id="water-tip-box" class="tip-card"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: WEIGHT & CHART -->
-    <section id="view-weight" class="view">
-      <div class="glass-card">
-        <div class="section-label">Взвешивание (Утро / Вечер)</div>
-        <div class="form-group">
-          <label class="form-label">Дата замера</label>
-          <input type="date" id="log-date" class="input num" />
-        </div>
-        <div class="input-row">
-          <div class="form-group">
-            <label class="form-label">Утро натощак (кг)</label>
-            <input type="number" step="0.05" id="log-morning" class="input num" placeholder="62.40" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Вечер перед сном (кг)</label>
-            <input type="number" step="0.05" id="log-evening" class="input num" placeholder="62.95" />
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="saveWeightEntry()">Сохранить замер</button>
+        <button class="btn btn-white" onclick="logWeight()">Сохранить вес</button>
       </div>
 
-      <div class="glass-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div class="section-label" style="margin:0;">Динамика к целевому весу</div>
-          <span class="glass-pill num" id="avg-drift-pill">Ночной отвес: ~0.55 кг</span>
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">История замеров</span>
+          <span style="font-size:12px; color:var(--muted);" class="num" id="drift-badge">Отвес за ночь: ~0.55 кг</span>
         </div>
-        <div class="chart-wrap">
-          <svg id="weight-chart-svg" width="100%" height="100%" viewBox="0 0 360 175" preserveAspectRatio="none"></svg>
-        </div>
-        <div style="display:flex; gap:14px; font-size:11px; color:var(--text-muted); justify-content:center;">
-          <span><strong style="color:#FFFFFF;">—</strong> Утренний вес</span>
-          <span><strong style="color:#38BDF8;">- -</strong> План-график</span>
-          <span><strong style="color:#22C55E;">—</strong> Лимит категории</span>
-        </div>
+        <div id="weight-list"></div>
       </div>
+    </div>
 
-      <div class="glass-card">
-        <div class="section-label">Журнал замеров</div>
-        <div id="weight-history-list"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: RECOVERY AFTER WEIGH-IN -->
-    <section id="view-recovery" class="view">
-      <div class="glass-card">
-        <div class="section-label">Протокол регидратации после весов</div>
+    <!-- TAB 3: ПОСЛЕ ВЕСОВ -->
+    <div id="tab-recovery" class="view">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:8px;">Восстановление после взвешивания</div>
         <p style="font-size:13px; color:#D1D5DB; margin-bottom:12px;">
-          Как только сошёл с весов — нажми кнопку ниже. Расчёт учитывает твоё время до первого поединка (<strong id="rec-gap-info">2 часа</strong>).
+          Нажми кнопку сразу после официальных весов — откроется пошаговый план, как вернуть воду и энергию до первого боя (<strong id="gap-label">через 2 ч</strong>).
         </p>
 
-        <div id="rec-trigger-area">
-          <div class="input-row" style="margin-bottom:10px;">
-            <div>
-              <label class="form-label">Официальный вес (кг)</label>
-              <input type="number" step="0.05" id="official-weight-input" class="input num" />
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button class="btn btn-green" onclick="startRecoveryProtocol()">Взвешивание пройдено</button>
-            </div>
-          </div>
+        <div id="rec-start-box">
+          <button class="btn btn-green" onclick="startRecovery()">Взвешивание пройдено — начать</button>
         </div>
 
-        <div id="rec-active-area" style="display:none;">
-          <div class="meta-strip" style="margin-top:0; margin-bottom:12px;">
-            <div class="meta-item">
-              <div class="meta-item-label">Прошло после весов</div>
-              <div class="meta-item-val num" id="rec-elapsed">00 ч 00 мин</div>
-            </div>
-            <div class="meta-item">
-              <div class="meta-item-label">Цель возврата жидкости</div>
-              <div class="meta-item-val num" style="color:var(--accent-cyan);" id="rec-fluid-goal">1.5 – 2.0 л</div>
-            </div>
+        <div id="rec-running-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding:10px 12px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.28); border-radius:14px;">
+            <span style="font-size:13px; color:#86EFAC; font-weight:600;">Прошло после весов:</span>
+            <span id="rec-timer" class="num" style="font-size:16px; font-weight:700;">00 ч 00 мин</span>
           </div>
-          <div id="rec-steps-list"></div>
-          <button class="btn btn-sm" style="margin-top:8px;" onclick="resetRecoveryProtocol()">Сбросить таймер восстановления</button>
+          <div id="rec-list"></div>
+          <button class="btn btn-sm" style="margin-top:10px;" onclick="stopRecovery()">Сбросить</button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <div class="nav-inner">
-      <button class="nav-btn active" data-tab="dash" onclick="switchTab('dash')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Обзор</span>
+  <!-- Bottom 3-Tab Navigation -->
+  <nav class="nav">
+    <div class="nav-grid">
+      <button class="nav-tab active" data-t="today" onclick="goTab('today')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Сегодня</span>
       </button>
-      <button class="nav-btn" data-tab="diet" onclick="switchTab('diet')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        <span>Рацион</span>
-      </button>
-      <button class="nav-btn" data-tab="water" onclick="switchTab('water')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-        <span>Вода</span>
-      </button>
-      <button class="nav-btn" data-tab="weight" onclick="switchTab('weight')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <button class="nav-tab" data-t="weight" onclick="goTab('weight')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         <span>Вес</span>
       </button>
-      <button class="nav-btn" data-tab="recovery" onclick="switchTab('recovery')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span>Восст.</span>
+      <button class="nav-tab" data-t="recovery" onclick="goTab('recovery')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>После весов</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODAL: CHEAT / SLIP-UP LOGGER -->
-  <div id="cheat-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'cheat-modal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title" style="color:#FCA5A5;">Нарушил диету — Автокоррекция</div>
-        <button class="icon-btn" onclick="closeModal('cheat-modal')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+  <!-- MODAL: CHEAT -->
+  <div id="modal-cheat" class="modal" onclick="backdropClose(event, 'modal-cheat')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <strong style="font-size:16px; color:#FCA5A5;">Что съел лишнего?</strong>
+        <button class="pill-btn" onclick="closeModal('modal-cheat')">Закрыть</button>
       </div>
 
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-        Выбери, что съел или выпил лишнего. Алгоритм сразу уберёт лишние углеводы из остатка дня и скорректирует воду под задержку соли.
-      </p>
+      <div id="cheat-grid" class="cheat-grid"></div>
 
-      <div class="section-label">Быстрый выбор (1 тап)</div>
-      <div id="cheat-presets-grid" class="cheat-grid"></div>
-
-      <div class="section-label" style="margin-top:12px;">Или впиши вручную</div>
-      <div class="form-group">
-        <input type="text" id="custom-cheat-name" class="input" placeholder="Например: Булочка с корицей или сок" />
-      </div>
-      <div class="input-row">
-        <div class="form-group">
-          <label class="form-label">Примерно ккал</label>
-          <input type="number" id="custom-cheat-kcal" class="input num" placeholder="350" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Углеводы (г)</label>
-          <input type="number" id="custom-cheat-carbs" class="input num" placeholder="45" />
+      <div class="field">
+        <label class="label">Или напиши своё (примерно ккал)</label>
+        <div class="row-2">
+          <input type="text" id="c-name" class="input" placeholder="Булочка / сок" />
+          <input type="number" id="c-kcal" class="input num" placeholder="350 ккал" />
         </div>
       </div>
-      <label class="checkbox-row" style="margin-bottom:12px;">
-        <input type="checkbox" id="custom-cheat-salt" />
-        <span>Солёное / фастфуд / соусы (задержит воду)</span>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:12px; cursor:pointer;">
+        <input type="checkbox" id="c-salt" style="width:17px; height:17px; accent-color:#EF4444;" />
+        <span>Было солёное / соусы (задержит воду)</span>
       </label>
-
-      <button class="btn btn-danger" onclick="submitCustomCheat()">Добавить срыв и пересчитать диету</button>
+      <button class="btn btn-red" onclick="addCustomCheat()">Пересчитать диету</button>
     </div>
   </div>
 
   <!-- MODAL: SETTINGS -->
-  <div id="settings-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'settings-modal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title">Настройки весогонки</div>
-        <button class="icon-btn" onclick="closeModal('settings-modal')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+  <div id="modal-settings" class="modal" onclick="backdropClose(event, 'modal-settings')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <strong style="font-size:16px;">Параметры сгонки</strong>
+        <button class="pill-btn" onclick="closeModal('modal-settings')">Закрыть</button>
       </div>
 
-      <div class="input-row">
-        <div class="form-group">
-          <label class="form-label">Стартовый вес (кг)</label>
-          <input type="number" step="0.1" id="set-start-weight" class="input num" />
+      <div class="row-2">
+        <div class="field">
+          <label class="label">Стартовый вес (кг)</label>
+          <input type="number" step="0.1" id="s-start" class="input num" />
         </div>
-        <div class="form-group">
-          <label class="form-label">Целевой вес (кг)</label>
-          <input type="number" step="0.1" id="set-target-weight" class="input num" />
+        <div class="field">
+          <label class="label">Нужно весить (кг)</label>
+          <input type="number" step="0.1" id="s-target" class="input num" />
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Дата и время взвешивания</label>
-        <input type="datetime-local" id="set-weighin-dt" class="input num" />
+      <div class="field">
+        <label class="label">Дата и время взвешивания</label>
+        <input type="datetime-local" id="s-date" class="input num" />
       </div>
 
-      <div class="form-group">
-        <label class="form-label">Время от взвешивания до первого боя</label>
-        <select id="set-fight-gap" class="select">
-          <option value="2">1–2 часа (взвешивание в день турнира — мягкая сгонка)</option>
-          <option value="4">3–4 часа (утром весы, днём бои)</option>
-          <option value="14">12–16 часов (взвешивание вечером накануне)</option>
-          <option value="24">24 часа (профессиональный регламент за сутки)</option>
+      <div class="field">
+        <label class="label">Когда первый бой после весов</label>
+        <select id="s-gap" class="select">
+          <option value="2">Через 1–2 часа (в тот же день)</option>
+          <option value="4">Через 3–4 часа</option>
+          <option value="14">На следующий день (весы вечером)</option>
+          <option value="24">Через 24 часа</option>
         </select>
       </div>
 
-      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="saveSettings()">Сохранить и пересчитать план</button>
-      <button class="btn btn-danger" onclick="resetAllData()">Начать новый цикл (сброс данных)</button>
+      <button class="btn btn-white" style="margin-bottom:10px;" onclick="saveSettings()">Сохранить</button>
+      <button class="btn btn-red" onclick="resetAll()">Сбросить всё и начать заново</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'weightcut_pro_v1';
+    const KEY = 'weightcut_pro_v1';
 
-    const CHEAT_PRESETS = [
-      { name: 'Шаурма классическая', kcal: 680, carbs: 58, salt: true },
-      { name: 'Пицца Додо (2 куска)', kcal: 560, carbs: 62, salt: true },
-      { name: 'Бургер / Чизбургер', kcal: 540, carbs: 45, salt: true },
-      { name: 'Картошка фри (средняя)', kcal: 340, carbs: 42, salt: true },
-      { name: 'Шоколад / Батончик', kcal: 280, carbs: 34, salt: false },
-      { name: 'Сладкая газировка 0.5л', kcal: 210, carbs: 53, salt: false },
-      { name: 'Торт / Пирожное (кусок)', kcal: 420, carbs: 50, salt: false },
-      { name: 'Чипсы / Снеки (пачка)', kcal: 490, carbs: 46, salt: true },
-      { name: 'Плов / Макароны (порция)', kcal: 510, carbs: 64, salt: true },
-      { name: 'Мороженое / Рожок', kcal: 260, carbs: 30, salt: false }
+    const CHEATS = [
+      { name: 'Шаурма', kcal: 680, carbs: 58, salt: true },
+      { name: 'Пицца (2 куска)', kcal: 560, carbs: 62, salt: true },
+      { name: 'Бургер', kcal: 540, carbs: 45, salt: true },
+      { name: 'Картошка фри', kcal: 340, carbs: 42, salt: true },
+      { name: 'Шоколадка', kcal: 280, carbs: 34, salt: false },
+      { name: 'Газировка 0.5 л', kcal: 210, carbs: 53, salt: false },
+      { name: 'Торт / сладкое', kcal: 420, carbs: 50, salt: false },
+      { name: 'Чипсы / снеки', kcal: 490, carbs: 46, salt: true }
     ];
 
-    const PROTEIN_SOURCES = [
-      { name: 'Куриная грудка (филе)', main: 'Отварная или на гриле куриная грудка', fishAlt: 'Горбуша / треска на пару' },
-      { name: 'Филе индейки', main: 'Запечённое филе индейки без кожи', fishAlt: 'Яичные белки + тунец в собств. соку' },
-      { name: 'Белая рыба (треска/минтай)', main: 'Филе белой рыбы на пару или в духовке', fishAlt: 'Куриная грудка на гриле' }
+    const MEATS = [
+      { main: 'Куриная грудка (180 г)', night: 'Рыба на пару или в духовке (180 г)' },
+      { main: 'Филе индейки (180 г)', night: 'Творог 0–2% (180 г) или 4 яичных белка' },
+      { main: 'Белая рыба (200 г)', night: 'Куриная грудка на гриле (170 г)' }
     ];
 
-    function getDefaultWeighInISO() {
-      const d = new Date(Date.now() + 5 * 24 * 3600 * 1000);
+    function defaultWeighIn() {
+      const d = new Date(Date.now() + 5 * 86400000);
       d.setHours(9, 0, 0, 0);
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T09:00`;
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T09:00`;
     }
 
-    function todayKey() {
+    function todayStr() {
       const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     }
 
-    const defaultState = {
+    const baseState = {
       startWeight: 63.4,
       targetWeight: 60.0,
-      weighInISO: getDefaultWeighInISO(),
+      weighInISO: defaultWeighIn(),
       fightGapHours: 2,
       dayMode: 'train',
       proteinIdx: 0,
-      wakeTime: '07:30',
-      sleepTime: '21:30',
-      weights: [
-        { date: todayKey(), morning: 63.2, evening: null }
-      ],
-      dailyLogs: {}, // keyed by YYYY-MM-DD: { mealsDone: [], cheats: [], waterSlots: [], quickWaterMl: 0 }
-      recovery: {
-        active: false,
-        startedAt: null,
-        officialWeight: null,
-        stepsDone: []
-      }
+      weights: [{ date: todayStr(), morning: 63.2, evening: null }],
+      dailyLogs: {},
+      recovery: { active: false, startedAt: null, stepsDone: [] }
     };
 
-    let state = loadState();
-
-    function loadState() {
+    let state = (() => {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        const parsed = JSON.parse(raw);
-        return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
-      } catch (e) {
-        return JSON.parse(JSON.stringify(defaultState));
+        const raw = localStorage.getItem(KEY);
+        return raw ? Object.assign(JSON.parse(JSON.stringify(baseState)), JSON.parse(raw)) : JSON.parse(JSON.stringify(baseState));
+      } catch {
+        return JSON.parse(JSON.stringify(baseState));
       }
+    })();
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function getTodayLog() {
-      const k = todayKey();
+    function getLog() {
+      const k = todayStr();
       if (!state.dailyLogs[k]) {
-        state.dailyLogs[k] = {
-          mealsDone: [],
-          cheats: [],
-          waterSlots: [],
-          quickWaterMl: 0
-        };
+        state.dailyLogs[k] = { mealsDone: [], cheats: [], waterSlots: [], quickWaterMl: 0 };
       }
       return state.dailyLogs[k];
     }
 
-    function getLatestWeight() {
-      if (!state.weights || state.weights.length === 0) return state.startWeight;
+    function currentWeight() {
+      if (!state.weights.length) return state.startWeight;
       const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
       const last = sorted[sorted.length - 1];
-      return last.evening !== null && last.evening !== undefined ? last.evening : (last.morning || state.startWeight);
+      return last.evening ?? last.morning ?? state.startWeight;
     }
 
-    function getLatestMorningWeight() {
-      if (!state.weights || state.weights.length === 0) return state.startWeight;
-      const sorted = [...state.weights].filter(w => w.morning).sort((a, b) => a.date.localeCompare(b.date));
-      return sorted.length ? sorted[sorted.length - 1].morning : state.startWeight;
-    }
-
-    function calcAvgNightDrift() {
+    function nightDrift() {
       const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
-      const drifts = [];
+      const arr = [];
       for (let i = 1; i < sorted.length; i++) {
         if (sorted[i - 1].evening && sorted[i].morning) {
-          const diff = sorted[i - 1].evening - sorted[i].morning;
-          if (diff > 0 && diff < 2.5) drifts.push(diff);
+          const d = sorted[i - 1].evening - sorted[i].morning;
+          if (d > 0 && d < 2.5) arr.push(d);
         }
       }
-      if (!drifts.length) return 0.55;
-      return drifts.reduce((a, b) => a + b, 0) / drifts.length;
+      return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0.55;
     }
 
-    /* Core Physiological Weight Cut Calculation */
-    function computePlan() {
-      const now = Date.now();
-      const targetTime = new Date(state.weighInISO).getTime();
-      const msLeft = Math.max(0, targetTime - now);
-      const hoursLeft = msLeft / (1000 * 3600);
+    function calcPlan() {
+      const msLeft = Math.max(0, new Date(state.weighInISO).getTime() - Date.now());
+      const hoursLeft = msLeft / 3600000;
       const daysLeft = Math.max(0.25, hoursLeft / 24);
+      const curW = currentWeight();
+      const remain = Math.max(0, +(curW - state.targetWeight).toFixed(2));
+      const sameDay = Number(state.fightGapHours) <= 2;
 
-      const currentW = getLatestWeight();
-      const remainKg = Math.max(0, +(currentW - state.targetWeight).toFixed(2));
-      const dailyRate = remainKg / daysLeft;
-      const isSameDayFight = Number(state.fightGapHours) <= 2;
-
-      // Determine Phase
-      let phaseCode = 1;
-      let phaseName = 'ФАЗА 1: ДЕФИЦИТ И ЧИСТКА';
-      let phaseClass = 'status-cyan';
-      let saltRule = 'Соль: умеренно (до 3г)';
-      let strategyText = 'Плавный дефицит калорий за счёт урезания жиров и простых углеводов. Белок держим высоким (2.2 г/кг), чтобы сохранить взрывную силу и выносливость на тренировках.';
+      let phase = 'ФАЗА 1 • ДЕФИЦИТ';
+      let tagClass = 'phase-tag';
+      let advice = 'Держим белок высоким, убираем сладкое и фастфуд. Воду пьём равномерно.';
+      let saltNote = '• минимум соли';
       let lowFiber = false;
 
-      if (remainKg <= 0.05) {
-        phaseCode = 0;
-        phaseName = 'В ЛИМИТЕ КАТЕГОРИИ';
-        phaseClass = 'status-green';
-        saltRule = 'Соль: минимум';
-        strategyText = 'Ты уже в рабочем весе. Держи лёгкий рацион без солёного и сладкого, контролируй вечерний вес с учётом ночного отвеса.';
+      if (remain <= 0.05) {
+        phase = 'ВЕС ВЗЯТ';
+        tagClass = 'phase-tag ok';
+        advice = 'Ты в лимите категории. Просто не ешь солёное и тяжёлое до взвешивания.';
       } else if (hoursLeft <= 18) {
-        phaseCode = 4;
-        phaseName = 'ФАЗА 4: ФИНИШНАЯ ПРЯМАЯ';
-        phaseClass = 'status-red';
-        saltRule = 'Соль: 0 г (строго)';
+        phase = 'ФИНИШ ДО ВЕСОВ';
+        tagClass = 'phase-tag warn';
+        saltNote = '• соль 0 г';
         lowFiber = true;
-        strategyText = isSameDayFight
-          ? 'Взвешивание в день боёв: не допускай глубокого обезвоживания! Добирай последние 300–600 г за счёт пустого ЖКТ (минимум объёма пищи) и лёгкой разминки в термокостюме перед весами.'
-          : 'Финальный подвод к весам: минимальные порции лёгкого белка без клетчатки, вода только мелкими глотками по самочувствию, контроль ночного отвеса.';
+        advice = sameDay
+          ? 'Бои в день весов: не обезвоживайся сильно! Убирай объём еды и добирай лёгкой разминкой.'
+          : 'Минимум еды без клетчатки, вода только мелкими глотками. Ждём ночной отвес.';
       } else if (hoursLeft <= 48) {
-        phaseCode = 3;
-        phaseName = 'ФАЗА 3: СЛИВ ВОДЫ И ЖКТ';
-        phaseClass = 'status-amber';
-        saltRule = 'Соль: 0 г (исключить)';
+        phase = 'СЛИВ ВОДЫ И ЖКТ';
+        tagClass = 'phase-tag warn';
+        saltNote = '• соль 0 г';
         lowFiber = true;
-        strategyText = 'Убираем клетчатку (овощи, каши с шелухой) и переходим на белок + минимум белого риса — это освободит ЖКТ и уберёт 0.7–1.1 кг без потери сил. Вода плавно снижается.';
-      } else if (hoursLeft <= 96 && !isSameDayFight) {
-        phaseCode = 2;
-        phaseName = 'ФАЗА 2: ВОДНАЯ ЗАГРУЗКА';
-        phaseClass = 'status-cyan';
-        saltRule = 'Соль: убираем до минимума';
-        strategyText = 'Повышенный объём воды разгоняет диурез (подавляет альдостерон). Полностью убираем соусы, колбасы, фастфуд и досаливание еды.';
+        advice = 'Убираем овощи, хлеб и крупы с шелухой — очистится ЖКТ и уйдёт ~0.8 кг без потери сил.';
+      } else if (hoursLeft <= 96 && !sameDay) {
+        phase = 'ВОДНАЯ ЗАГРУЗКА';
+        saltNote = '• без соли';
+        advice = 'Пьём больше воды, чтобы разогнать слив, и полностью убираем соль из еды.';
       }
 
-      // Base Macros & Water
-      const refW = currentW || 63;
-      let baseKcal = state.dayMode === 'train' ? Math.round(refW * 27.5) : Math.round(refW * 23.5);
-      if (dailyRate > 0.7) baseKcal -= 220;
-      if (phaseCode === 3) baseKcal -= 180;
-      if (phaseCode === 4) baseKcal = Math.min(baseKcal, 1250);
-      baseKcal = Math.max(1200, baseKcal);
+      let kcal = state.dayMode === 'train' ? Math.round(curW * 27.5) : Math.round(curW * 23.5);
+      if (remain / daysLeft > 0.7) kcal -= 200;
+      if (hoursLeft <= 48) kcal -= 180;
+      kcal = Math.max(1200, kcal);
 
-      let targetProt = Math.round(refW * 2.15);
-      let targetCarb = state.dayMode === 'train' ? Math.round(refW * 1.7) : Math.round(refW * 1.1);
-      if (phaseCode === 3) targetCarb = Math.min(targetCarb, 55);
-      if (phaseCode === 4) targetCarb = Math.min(targetCarb, 30);
+      const prot = Math.round(curW * 2.15);
+      let carb = state.dayMode === 'train' ? Math.round(curW * 1.7) : Math.round(curW * 1.1);
+      if (hoursLeft <= 48) carb = Math.min(carb, 50);
+      if (hoursLeft <= 18) carb = Math.min(carb, 25);
 
-      let targetWaterL = +(refW * 0.052).toFixed(1); // ~3.3L
-      if (phaseCode === 2) targetWaterL = +(refW * 0.075).toFixed(1); // ~4.7L loading
-      if (phaseCode === 3) targetWaterL = isSameDayFight ? 2.2 : 1.6;
-      if (phaseCode === 4) targetWaterL = isSameDayFight ? 0.9 : 0.5;
+      let waterL = +(curW * 0.052).toFixed(1);
+      if (hoursLeft <= 96 && hoursLeft > 48 && !sameDay) waterL = +(curW * 0.075).toFixed(1);
+      if (hoursLeft <= 48) waterL = sameDay ? 2.2 : 1.5;
+      if (hoursLeft <= 18) waterL = sameDay ? 0.9 : 0.5;
 
-      // Apply Cheat Corrections for Today
-      const log = getTodayLog();
-      let cheatExtraKcal = 0;
-      let cheatExtraCarbs = 0;
-      let cheatSaltCount = 0;
-
+      const log = getLog();
+      let cheatKcal = 0, cheatCarbs = 0, hasSalt = false;
       log.cheats.forEach(c => {
-        cheatExtraKcal += Number(c.kcal || 0);
-        cheatExtraCarbs += Number(c.carbs || 0);
-        if (c.salt) cheatSaltCount++;
+        cheatKcal += c.kcal;
+        cheatCarbs += c.carbs;
+        if (c.salt) hasSalt = true;
       });
 
-      const corrections = [];
-      let adjKcal = baseKcal;
-      let adjCarb = targetCarb;
-      let adjWaterL = targetWaterL;
-
-      if (cheatExtraKcal > 0) {
-        // Recover 65% of surplus today (down to 1200 kcal floor), rest carried implicitly
-        const todayCut = Math.min(adjKcal - 1200, Math.round(cheatExtraKcal * 0.65));
-        adjKcal = Math.max(1200, adjKcal - todayCut);
-        corrections.push(`Лишние ${cheatExtraKcal} ккал: урезали остаток дневного рациона на ${todayCut} ккал.`);
-      }
-
-      if (cheatExtraCarbs > 0) {
-        const carbCut = Math.min(adjCarb - 15, Math.round(cheatExtraCarbs * 0.8));
-        adjCarb = Math.max(15, adjCarb - carbCut);
-        const retainedWater = +(cheatExtraCarbs * 0.003).toFixed(2);
-        corrections.push(`+${cheatExtraCarbs} г углеводов могут задержать ~${retainedWater} кг воды. Углеводы на остаток дня снижены до ${adjCarb} г.`);
-      }
-
-      if (cheatSaltCount > 0) {
-        saltRule = 'Соль: 0 г (вымываем натрий)';
-        if (hoursLeft > 30) {
-          adjWaterL = +(adjWaterL + 0.8).toFixed(1);
-          corrections.push(`Был солёный продукт: добавили +0.8 л чистой воды (всего ${adjWaterL} л), чтобы вымыть натрий, и полностью убрали соль из блюд.`);
+      let fixMsg = '';
+      if (cheatKcal > 0) {
+        const cut = Math.min(kcal - 1200, Math.round(cheatKcal * 0.65));
+        kcal = Math.max(1200, kcal - cut);
+        carb = Math.max(15, carb - Math.round(cheatCarbs * 0.8));
+        if (hasSalt && hoursLeft > 30) {
+          waterL = +(waterL + 0.8).toFixed(1);
+          saltNote = '• соль 0 г (вымываем)';
+          fixMsg = `Срыв (+${cheatKcal} ккал): урезали ужин и углеводы до ${carb} г, добавили +0.8 л воды против соли.`;
         } else {
-          corrections.push(`До весов меньше 30 ч после солёного срыва: воду не повышаем, но полностью убираем соль и добавляем 20 мин лёгкого потения на тренировке.`);
+          saltNote = '• соль 0 г';
+          fixMsg = `Срыв (+${cheatKcal} ккал): урезали остаток рациона и углеводы на день до ${carb} г.`;
         }
       }
 
-      return {
-        msLeft,
-        hoursLeft,
-        daysLeft,
-        currentW,
-        remainKg,
-        dailyRate,
-        isSameDayFight,
-        phaseCode,
-        phaseName,
-        phaseClass,
-        saltRule,
-        strategyText,
-        lowFiber,
-        adjKcal,
-        targetProt,
-        adjCarb,
-        adjWaterL,
-        cheatExtraKcal,
-        cheatExtraCarbs,
-        cheatSaltCount,
-        corrections
-      };
+      return { msLeft, hoursLeft, curW, remain, phase, tagClass, advice, saltNote, lowFiber, kcal, prot, carb, waterL, cheatKcal, cheatCarbs, fixMsg };
     }
 
-    /* Generate Today's Meal Plan dynamically based on phase & cheat corrections */
-    function buildDailyMeals(plan) {
-      const pSource = PROTEIN_SOURCES[state.proteinIdx % PROTEIN_SOURCES.length];
-      const log = getTodayLog();
-
-      // Remaining budget after cheats
-      const remKcal = Math.max(650, plan.adjKcal - plan.cheatExtraKcal);
-      const remCarb = Math.max(10, plan.adjCarb - plan.cheatExtraCarbs);
-      const prot = plan.targetProt;
-
-      const bKcal = Math.round(remKcal * 0.30);
-      const lKcal = Math.round(remKcal * 0.38);
-      const sKcal = Math.round(remKcal * 0.12);
-      const dKcal = Math.max(180, remKcal - bKcal - lKcal - sKcal);
-
-      const bProt = Math.round(prot * 0.28);
-      const lProt = Math.round(prot * 0.36);
-      const sProt = Math.round(prot * 0.12);
-      const dProt = Math.max(25, prot - bProt - lProt - sProt);
-
-      const bCarb = Math.round(remCarb * 0.45);
-      const lCarb = Math.round(remCarb * 0.45);
-      const dCarb = Math.max(0, remCarb - bCarb - lCarb);
-
-      const carbLunchText = dCarb < 10 && lCarb < 20
-        ? 'Без гарнира из круп (угли урезаны после срыва/фазы)'
-        : plan.lowFiber
-          ? `Белый шлифованный рис (${Math.max(30, Math.round(lCarb * 1.3))} г сухого) — легко усваивается`
-          : `Гречка или бурый рис (${Math.max(35, Math.round(lCarb * 1.4))} г сухого) + свежие огурцы`;
-
-      const breakfastCarbText = bCarb < 15
-        ? '3 целых яйца + 2 белка, без хлеба и каш'
-        : plan.lowFiber
-          ? `Омлет из 3 яиц + 1 тост белого хлеба или 35 г манки/риса`
-          : `3 яйца + овсянка на воде (${Math.max(30, Math.round(bCarb * 1.5))} г сухой)`;
-
-      const dinnerText = plan.cheatExtraCarbs > 25 || plan.phaseCode >= 3
-        ? `${pSource.fishAlt} (180–200 г), без соусов и гарнира — максимальная разгрузка на ночь`
-        : `${pSource.fishAlt} (180 г) + листья салата / огурец без соли`;
+    function getMeals(plan) {
+      const m = MEATS[state.proteinIdx % MEATS.length];
+      const remKcal = Math.max(650, plan.kcal - plan.cheatKcal);
+      const remCarb = Math.max(10, plan.carb - plan.cheatCarbs);
 
       return [
         {
           id: 'm1',
-          title: 'Завтрак (запуск обмена)',
-          desc: breakfastCarbText,
-          kcal: bKcal,
-          prot: bProt,
-          carb: bCarb
+          title: 'Завтрак',
+          desc: remCarb < 20 ? '3 яйца + 2 белка, без каши и хлеба' : '3 яйца + овсянка на воде (40 г сухой)',
+          kcal: Math.round(remKcal * 0.32),
+          carb: Math.round(remCarb * 0.45)
         },
         {
           id: 'm2',
-          title: 'Обед (основное топливо)',
-          desc: `${pSource.main} (180 г) + ${carbLunchText}`,
-          kcal: lKcal,
-          prot: lProt,
-          carb: lCarb
+          title: 'Обед',
+          desc: remCarb < 15
+            ? `${m.main} + свежий огурец (без гарнира)`
+            : `${m.main} + ${plan.lowFiber ? 'белый рис' : 'гречка'} (${Math.max(30, Math.round(remCarb * 0.6))} г сухой)`,
+          kcal: Math.round(remKcal * 0.40),
+          carb: Math.round(remCarb * 0.55)
         },
         {
           id: 'm3',
-          title: state.dayMode === 'train' ? 'За 1.5 ч до тренировки' : 'Дневной перекус',
-          desc: plan.lowFiber
-            ? 'Изолят протеина на воде или 3 варёных яичных белка'
-            : 'Творог 0–2% (150 г) или протеин на воде + половина зелёного яблока',
-          kcal: sKcal,
-          prot: sProt,
-          carb: Math.min(12, Math.round(remCarb * 0.1))
-        },
-        {
-          id: 'm4',
-          title: 'Ужин (за 3.5 ч до сна)',
-          desc: dinnerText,
-          kcal: dKcal,
-          prot: dProt,
-          carb: dCarb
+          title: 'Ужин (лёгкий на ночь)',
+          desc: `${m.night}, без соусов и соли`,
+          kcal: Math.max(200, Math.round(remKcal * 0.28)),
+          carb: 0
         }
       ];
     }
 
-    /* Render Everything */
-    function renderAll() {
-      const plan = computePlan();
-      const log = getTodayLog();
-      const meals = buildDailyMeals(plan);
+    function render() {
+      const plan = calcPlan();
+      const log = getLog();
+      const meals = getMeals(plan);
 
-      // Countdown formatting
-      const totalSec = Math.floor(plan.msLeft / 1000);
-      const d = Math.floor(totalSec / 86400);
-      const h = Math.floor((totalSec % 86400) / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      document.getElementById('countdown-display').textContent =
-        plan.msLeft > 0 ? `${String(d).padStart(2,'0')}д ${String(h).padStart(2,'0')}ч ${String(m).padStart(2,'0')}м` : 'ВЗВЕШИВАНИЕ';
+      // Countdown
+      const sec = Math.floor(plan.msLeft / 1000);
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      document.getElementById('countdown').textContent = plan.msLeft > 0 ? `${d}д ${h}ч до весов` : 'ВЗВЕШИВАНИЕ';
 
-      // Phase badge
-      const badge = document.getElementById('phase-badge');
-      badge.textContent = plan.phaseName;
-      badge.className = `glass-pill ${plan.phaseClass}`;
+      const tag = document.getElementById('phase-tag');
+      tag.textContent = plan.phase;
+      tag.className = plan.tagClass;
 
-      // Weights
-      document.getElementById('dash-current-weight').innerHTML = `${plan.currentW.toFixed(1)} <span style="font-size:15px;font-weight:500;color:var(--text-muted);">кг</span>`;
-      document.getElementById('dash-target-weight').innerHTML = `${Number(state.targetWeight).toFixed(1)} <span style="font-size:15px;font-weight:500;color:var(--text-muted);">кг</span>`;
-      document.getElementById('dash-delta-badge').textContent = plan.remainKg > 0 ? `-${plan.remainKg.toFixed(1)} кг` : '0.0 кг';
-      document.getElementById('dash-fight-gap-label').textContent = `Бои через ${state.fightGapHours} ч`;
+      document.getElementById('cur-weight').innerHTML = `${plan.curW.toFixed(1)} <span>кг</span>`;
+      document.getElementById('goal-line').textContent = `Лимит: ${Number(state.targetWeight).toFixed(1)} кг • Ночной отвес ~${nightDrift().toFixed(2)} кг`;
+      document.getElementById('remain-pill').textContent = plan.remain > 0 ? `-${plan.remain.toFixed(1)} кг` : '0.0 кг';
+      document.getElementById('advice-line').textContent = plan.advice;
 
-      const paceEl = document.getElementById('dash-pace-status');
-      if (plan.remainKg <= 0.05) {
-        paceEl.textContent = 'Вес взят';
-        paceEl.style.color = 'var(--accent-green)';
-      } else if (plan.dailyRate > 1.1) {
-        paceEl.textContent = 'Жёсткий темп сгонки';
-        paceEl.style.color = 'var(--accent-red)';
-      } else if (plan.dailyRate > 0.75) {
-        paceEl.textContent = 'Плотный рабочий график';
-        paceEl.style.color = 'var(--accent-amber)';
+      const totalCut = Math.max(0.1, state.startWeight - state.targetWeight);
+      const doneCut = Math.max(0, state.startWeight - plan.curW);
+      document.getElementById('weight-bar').style.width = `${Math.min(100, Math.max(5, Math.round((doneCut / totalCut) * 100)))}%`;
+
+      // Cheat Banner
+      const banner = document.getElementById('cheat-banner');
+      if (plan.fixMsg) {
+        banner.style.display = 'block';
+        banner.innerHTML = `
+          <div class="alert-head">
+            <span>Диета скорректирована</span>
+            <button class="btn btn-sm" onclick="clearCheats()">Сбросить срыв</button>
+          </div>
+          <div>${plan.fixMsg}</div>
+        `;
       } else {
-        paceEl.textContent = 'Комфортный темп';
-        paceEl.style.color = 'var(--accent-green)';
+        banner.style.display = 'none';
       }
 
-      const totalToCut = Math.max(0.1, state.startWeight - state.targetWeight);
-      const cutDone = Math.max(0, state.startWeight - plan.currentW);
-      const pct = Math.min(100, Math.max(4, Math.round((cutDone / totalToCut) * 100)));
-      document.getElementById('weight-progress-fill').style.width = `${pct}%`;
-
-      const avgDrift = calcAvgNightDrift();
-      document.getElementById('dash-night-drift').textContent = `~${avgDrift.toFixed(2)} кг за сон`;
-      document.getElementById('dash-daily-rate').textContent = `${plan.dailyRate.toFixed(2)} кг / сут`;
-      document.getElementById('avg-drift-pill').textContent = `Ночной отвес: ~${avgDrift.toFixed(2)} кг`;
-
       // Mode buttons
-      document.getElementById('mode-train-btn').classList.toggle('active', state.dayMode === 'train');
-      document.getElementById('mode-rest-btn').classList.toggle('active', state.dayMode === 'rest');
-      document.getElementById('salt-rule-pill').textContent = plan.saltRule;
-      document.getElementById('dash-strategy-text').textContent = plan.strategyText;
+      document.getElementById('btn-train').classList.toggle('active', state.dayMode === 'train');
+      document.getElementById('btn-rest').classList.toggle('active', state.dayMode === 'rest');
 
-      // Correction banners
-      const corrHtml = plan.corrections.length
-        ? `<div class="correction-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            Диета пересчитана после срыва
-          </div>
-          <ul class="correction-list">${plan.corrections.map(c => `<li>${c}</li>`).join('')}</ul>`
-        : '';
-
-      ['dash-correction-banner', 'diet-correction-banner'].forEach(id => {
-        const el = document.getElementById(id);
-        el.style.display = plan.corrections.length ? 'block' : 'none';
-        el.innerHTML = corrHtml;
-      });
-
-      // Consumed totals today
-      let eatenKcal = plan.cheatExtraKcal;
-      let eatenProt = 0;
-      let eatenCarb = plan.cheatExtraCarbs;
-
-      meals.forEach(mItem => {
-        if (log.mealsDone.includes(mItem.id)) {
-          eatenKcal += mItem.kcal;
-          eatenProt += mItem.prot;
-          eatenCarb += mItem.carb;
+      // Consumed
+      let eatenKcal = plan.cheatKcal;
+      let eatenCarb = plan.cheatCarbs;
+      meals.forEach(m => {
+        if (log.mealsDone.includes(m.id)) {
+          eatenKcal += m.kcal;
+          eatenCarb += m.carb;
         }
       });
 
-      let drankMl = Number(log.quickWaterMl || 0);
-      if (log.waterSlots && log.waterSlots.length) {
-        log.waterSlots.forEach(s => {
-          if (s.done) drankMl += s.ml;
-        });
-      }
-      const drankL = Math.max(0, +(drankMl / 1000).toFixed(2));
+      let waterMl = Number(log.quickWaterMl || 0);
+      (log.waterSlots || []).forEach(s => { if (s.done) waterMl += s.ml; });
+      const waterL = Math.max(0, +(waterMl / 1000).toFixed(2));
 
-      // Update Macro Cards
-      const kcalPct = Math.min(100, Math.round((eatenKcal / plan.adjKcal) * 100));
-      const waterPct = Math.min(100, Math.round((drankL / Math.max(0.1, plan.adjWaterL)) * 100));
-      const protPct = Math.min(100, Math.round((eatenProt / plan.targetProt) * 100));
-      const carbPct = Math.min(100, Math.round((eatenCarb / Math.max(1, plan.adjCarb)) * 100));
+      document.getElementById('prot-target').textContent = plan.prot;
+      document.getElementById('salt-note').textContent = plan.saltNote;
 
-      document.getElementById('macro-kcal').innerHTML = `${eatenKcal} <span>/ ${plan.adjKcal} ккал</span>`;
-      document.getElementById('kcal-pct').textContent = `${kcalPct}%`;
-      document.getElementById('bar-kcal').style.width = `${kcalPct}%`;
-      document.getElementById('bar-kcal').style.background = eatenKcal > plan.adjKcal ? 'var(--accent-red)' : '#FFFFFF';
+      document.getElementById('kcal-text').innerHTML = `<strong>${eatenKcal}</strong> / ${plan.kcal} ккал`;
+      document.getElementById('kcal-bar').style.width = `${Math.min(100, Math.round((eatenKcal / plan.kcal) * 100))}%`;
+      document.getElementById('kcal-bar').style.background = eatenKcal > plan.kcal ? 'var(--red)' : '#fff';
 
-      document.getElementById('macro-water').innerHTML = `${drankL.toFixed(1)} <span>/ ${plan.adjWaterL} л</span>`;
-      document.getElementById('water-pct').textContent = `${waterPct}%`;
-      document.getElementById('bar-water').style.width = `${waterPct}%`;
-      document.getElementById('water-header-total').textContent = `${drankL.toFixed(1)} / ${plan.adjWaterL} л`;
+      document.getElementById('water-text').innerHTML = `<strong>${waterL.toFixed(1)}</strong> / ${plan.waterL} л`;
+      document.getElementById('water-bar').style.width = `${Math.min(100, Math.round((waterL / Math.max(0.1, plan.waterL)) * 100))}%`;
 
-      document.getElementById('macro-prot').innerHTML = `${eatenProt} <span>/ ${plan.targetProt} г</span>`;
-      document.getElementById('prot-pct').textContent = `${protPct}%`;
-      document.getElementById('bar-prot').style.width = `${protPct}%`;
+      document.getElementById('carb-text').innerHTML = `<strong>${eatenCarb}</strong> / ${plan.carb} г`;
+      document.getElementById('carb-bar').style.width = `${Math.min(100, Math.round((eatenCarb / Math.max(1, plan.carb)) * 100))}%`;
+      document.getElementById('carb-bar').style.background = eatenCarb > plan.carb ? 'var(--red)' : 'var(--amber)';
 
-      document.getElementById('macro-carb').innerHTML = `${eatenCarb} <span>/ ${plan.adjCarb} г</span>`;
-      document.getElementById('carb-pct').textContent = `${carbPct}%`;
-      document.getElementById('bar-carb').style.width = `${carbPct}%`;
-      document.getElementById('bar-carb').style.background = eatenCarb > plan.adjCarb ? 'var(--accent-red)' : 'var(--accent-amber)';
-
-      // Render Meals List
-      const mealListEl = document.getElementById('meal-list');
-      mealListEl.innerHTML = meals.map(mItem => {
-        const isDone = log.mealsDone.includes(mItem.id);
+      // Meals
+      document.getElementById('meals-box').innerHTML = meals.map(m => {
+        const done = log.mealsDone.includes(m.id);
         return `
-          <div class="meal-item ${isDone ? 'done' : ''}" onclick="toggleMeal('${mItem.id}')">
-            <div class="check-circle">
-              ${isDone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-            </div>
-            <div class="meal-body">
-              <div class="meal-top">
-                <div class="meal-title">${mItem.title}</div>
-                <div class="meal-kcal num">${mItem.kcal} ккал</div>
-              </div>
-              <div class="meal-desc">${mItem.desc}</div>
-              <div class="meal-macros num">Б: ${mItem.prot} г • У: ${mItem.carb} г</div>
+          <div class="check-card ${done ? 'done' : ''}" onclick="toggleMeal('${m.id}')">
+            <div class="circle">${done ? '✓' : ''}</div>
+            <div style="flex:1;">
+              <div class="item-title">${m.title} <span style="font-weight:400; color:var(--muted); font-size:12px;" class="num">• ${m.kcal} ккал</span></div>
+              <div class="item-desc">${m.desc}</div>
             </div>
           </div>
         `;
       }).join('');
 
-      // Render Cheats History
-      const cheatListEl = document.getElementById('cheat-history-list');
-      if (!log.cheats.length) {
-        cheatListEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">Сегодня без нарушений. Рацион идёт строго по плану.</div>`;
-      } else {
-        cheatListEl.innerHTML = log.cheats.map((c, idx) => `
-          <div class="history-row">
-            <div>
-              <div style="font-weight:600;">${c.name} <span style="color:var(--text-muted); font-weight:400; font-size:11px;">(${c.time})</span></div>
-              <div style="font-size:11.5px; color:#FCA5A5;" class="num">+${c.kcal} ккал • +${c.carbs}г угл ${c.salt ? '• Соль' : ''}</div>
-            </div>
-            <button class="btn btn-sm" onclick="removeCheat(${idx})">Удалить</button>
-          </div>
-        `).join('');
-      }
-
-      // Render Water Schedule
-      renderWaterTab(plan, log);
-
-      // Render Weight History & Chart
-      renderWeightTab();
-
-      // Render Recovery Tab
-      renderRecoveryTab(plan);
-    }
-
-    function renderWaterTab(plan, log) {
-      const container = document.getElementById('water-schedule-list');
-      document.getElementById('water-wake').value = state.wakeTime || '07:30';
-      document.getElementById('water-sleep').value = state.sleepTime || '21:30';
-
+      // Water slots
+      const slotsBox = document.getElementById('water-slots-box');
       if (!log.waterSlots || !log.waterSlots.length) {
-        container.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">Нажми «Сгенерировать график», чтобы разбить норму ${plan.adjWaterL} л по часам на сегодня.</div>`;
+        slotsBox.innerHTML = `<div style="font-size:12px; color:var(--muted);">Нажми «Обновить часы», чтобы разбить воду на порции.</div>`;
       } else {
-        container.innerHTML = log.waterSlots.map((slot, idx) => `
-          <div class="water-slot ${slot.done ? 'done' : ''}" onclick="toggleWaterSlot(${idx})">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <div class="check-circle">
-                ${slot.done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-              </div>
-              <div>
-                <div class="water-time num">${slot.time}</div>
-                <div class="water-note">${slot.note}</div>
-              </div>
+        slotsBox.innerHTML = log.waterSlots.map((s, i) => `
+          <div class="water-item ${s.done ? 'done' : ''}" onclick="toggleSlot(${i})">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <div class="circle">${s.done ? '✓' : ''}</div>
+              <strong class="num" style="font-size:13.5px;">${s.time}</strong>
             </div>
-            <div class="water-amount num">${slot.ml} мл</div>
+            <span class="num" style="color:var(--cyan); font-weight:600; font-size:13.5px;">${s.ml} мл</span>
           </div>
         `).join('');
       }
 
-      const tipEl = document.getElementById('water-tip-box');
-      if (plan.phaseCode >= 3) {
-        tipEl.textContent = 'На этапе слива пей равномерно маленькими порциями и прекрати приём воды за 10–12 часов до взвешивания, чтобы отработал ночной диурез.';
-      } else {
-        tipEl.textContent = 'Стакан воды за 20 минут до еды снижает аппетит, а равномерное питьё каждые 1.5–2 часа не даёт организму задерживать жидкость в тканях.';
-      }
-    }
-
-    function generateWaterSchedule() {
-      const plan = computePlan();
-      const log = getTodayLog();
-      state.wakeTime = document.getElementById('water-wake').value || '07:30';
-      state.sleepTime = document.getElementById('water-sleep').value || '21:30';
-
-      const [wh, wm] = state.wakeTime.split(':').map(Number);
-      const [sh, sm] = state.sleepTime.split(':').map(Number);
-      const startMin = wh * 60 + wm;
-      let endMin = sh * 60 + sm;
-      if (endMin <= startMin) endMin += 24 * 60;
-
-      // Stop 90 mins before sleep (or earlier in phase 3/4)
-      const cutoffOffset = plan.phaseCode >= 3 ? 180 : 90;
-      const activeEnd = Math.max(startMin + 120, endMin - cutoffOffset);
-      const span = activeEnd - startMin;
-
-      const totalMl = Math.round(plan.adjWaterL * 1000);
-      const slotsCount = Math.min(9, Math.max(4, Math.round(totalMl / 420)));
-      const stepMin = Math.floor(span / (slotsCount - 1));
-
-      const slots = [];
-      let distributed = 0;
-
-      for (let i = 0; i < slotsCount; i++) {
-        const curM = (startMin + i * stepMin) % (24 * 60);
-        const hh = String(Math.floor(curM / 60)).padStart(2, '0');
-        const mm = String(curM % 60).padStart(2, '0');
-
-        let ml = Math.round((totalMl / slotsCount) / 25) * 25;
-        if (i === 0) ml += 50; // Larger morning glass
-        if (i === slotsCount - 1) ml = Math.max(150, totalMl - distributed);
-        distributed += ml;
-
-        let note = 'Между приёмами пищи';
-        if (i === 0) note = 'Сразу после пробуждения';
-        else if (i === slotsCount - 1) note = 'Финальный приём перед паузой';
-
-        slots.push({ time: `${hh}:${mm}`, ml, note, done: false });
-      }
-
-      log.waterSlots = slots;
-      log.quickWaterMl = 0;
-      saveState();
-      renderAll();
-    }
-
-    function toggleWaterSlot(idx) {
-      const log = getTodayLog();
-      if (log.waterSlots[idx]) {
-        log.waterSlots[idx].done = !log.waterSlots[idx].done;
-        saveState();
-        renderAll();
-      }
-    }
-
-    function addQuickWater(deltaMl) {
-      const log = getTodayLog();
-      log.quickWaterMl = Math.max(0, (log.quickWaterMl || 0) + deltaMl);
-      saveState();
-      renderAll();
-    }
-
-    function renderWeightTab() {
-      const dateInput = document.getElementById('log-date');
-      if (!dateInput.value) dateInput.value = todayKey();
-
-      const sorted = [...state.weights].sort((a, b) => b.date.localeCompare(a.date));
-      const histEl = document.getElementById('weight-history-list');
-
-      if (!sorted.length) {
-        histEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">Замеров пока нет.</div>`;
-      } else {
-        histEl.innerHTML = sorted.map((w, i) => `
-          <div class="history-row">
-            <div>
-              <div class="num" style="font-weight:600;">${w.date}</div>
-              <div style="font-size:12px; color:var(--text-muted);" class="num">
-                Утро: <strong style="color:var(--text);">${w.morning ? w.morning.toFixed(2) + ' кг' : '—'}</strong> •
-                Вечер: <strong style="color:var(--text);">${w.evening ? w.evening.toFixed(2) + ' кг' : '—'}</strong>
-              </div>
+      // Weight Tab
+      const h = new Date().getHours();
+      document.getElementById('w-period').value = h < 15 ? 'morning' : 'evening';
+      document.getElementById('drift-badge').textContent = `Отвес за ночь: ~${nightDrift().toFixed(2)} кг`;
+      const sortedW = [...state.weights].sort((a, b) => b.date.localeCompare(a.date));
+      document.getElementById('weight-list').innerHTML = sortedW.map(w => `
+        <div class="hist-row">
+          <div>
+            <div class="num" style="font-weight:600;">${w.date}</div>
+            <div class="num" style="font-size:12.5px; color:var(--muted);">
+              Утро: <strong style="color:var(--text);">${w.morning ? w.morning.toFixed(2) + ' кг' : '—'}</strong> •
+              Вечер: <strong style="color:var(--text);">${w.evening ? w.evening.toFixed(2) + ' кг' : '—'}</strong>
             </div>
-            <button class="btn btn-sm" onclick="deleteWeightEntry('${w.date}')">×</button>
           </div>
-        `).join('');
-      }
+          <button class="btn btn-sm" onclick="delWeight('${w.date}')">×</button>
+        </div>
+      `).join('');
 
-      drawWeightChart();
-    }
-
-    function drawWeightChart() {
-      const svg = document.getElementById('weight-chart-svg');
-      const W = 360, H = 175;
-      const padL = 34, padR = 14, padT = 16, padB = 24;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const sorted = [...state.weights].filter(w => w.morning).sort((a, b) => a.date.localeCompare(b.date));
-      const points = sorted.length ? sorted : [{ date: todayKey(), morning: state.startWeight }];
-
-      const allVals = [state.startWeight, state.targetWeight, ...points.map(p => p.morning)];
-      const minV = Math.min(...allVals) - 0.4;
-      const maxV = Math.max(...allVals) + 0.4;
-      const rangeV = Math.max(0.5, maxV - minV);
-
-      const getY = val => padT + plotH - ((val - minV) / rangeV) * plotH;
-      const getX = (idx, total) => total <= 1 ? padL + plotW * 0.35 : padL + (idx / (total - 1)) * plotW;
-
-      const targetY = getY(state.targetWeight);
-      const startY = getY(state.startWeight);
-
-      let actualPath = '';
-      let circles = '';
-      points.forEach((p, idx) => {
-        const x = getX(idx, Math.max(points.length, 2));
-        const y = getY(p.morning);
-        actualPath += (idx === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
-        circles += `<circle cx="${x}" cy="${y}" r="4" fill="#FFFFFF" />`;
-      });
-
-      svg.innerHTML = `
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-
-        <!-- Target Weight Line -->
-        <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#22C55E" stroke-width="1.5" />
-        <text x="2" y="${targetY + 4}" fill="#22C55E" font-size="10" font-family="monospace">${Number(state.targetWeight).toFixed(1)}</text>
-        <text x="2" y="${padT + 8}" fill="#8E8E98" font-size="10" font-family="monospace">${maxV.toFixed(1)}</text>
-
-        <!-- Ideal Pace Line -->
-        <line x1="${padL}" y1="${startY}" x2="${W - padR}" y2="${targetY}" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 4" />
-
-        <!-- Actual Morning Curve -->
-        <path d="${actualPath}" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-        ${circles}
-      `;
-    }
-
-    function saveWeightEntry() {
-      const date = document.getElementById('log-date').value || todayKey();
-      const mVal = parseFloat(document.getElementById('log-morning').value);
-      const eVal = parseFloat(document.getElementById('log-evening').value);
-
-      if (isNaN(mVal) && isNaN(eVal)) return;
-
-      const existing = state.weights.find(w => w.date === date);
-      if (existing) {
-        if (!isNaN(mVal)) existing.morning = mVal;
-        if (!isNaN(eVal)) existing.evening = eVal;
-      } else {
-        state.weights.push({
-          date,
-          morning: isNaN(mVal) ? null : mVal,
-          evening: isNaN(eVal) ? null : eVal
-        });
-      }
-
-      document.getElementById('log-morning').value = '';
-      document.getElementById('log-evening').value = '';
-      saveState();
-      renderAll();
-    }
-
-    function deleteWeightEntry(date) {
-      state.weights = state.weights.filter(w => w.date !== date);
-      saveState();
-      renderAll();
-    }
-
-    /* Recovery Protocol After Weigh-In */
-    function renderRecoveryTab(plan) {
-      document.getElementById('rec-gap-info').textContent = `${state.fightGapHours} ч`;
-      const offInput = document.getElementById('official-weight-input');
-      if (!offInput.value) offInput.value = state.targetWeight;
-
-      const trigArea = document.getElementById('rec-trigger-area');
-      const actArea = document.getElementById('rec-active-area');
-
+      // Recovery Tab
+      document.getElementById('gap-label').textContent = `через ${state.fightGapHours} ч`;
+      const startBox = document.getElementById('rec-start-box');
+      const runBox = document.getElementById('rec-running-box');
       if (!state.recovery.active) {
-        trigArea.style.display = 'block';
-        actArea.style.display = 'none';
-        return;
-      }
+        startBox.style.display = 'block';
+        runBox.style.display = 'none';
+      } else {
+        startBox.style.display = 'none';
+        runBox.style.display = 'block';
+        const el = Math.max(0, Date.now() - state.recovery.startedAt);
+        document.getElementById('rec-timer').textContent = `${String(Math.floor(el / 3600000)).padStart(2,'0')} ч ${String(Math.floor((el % 3600000) / 60000)).padStart(2,'0')} мин`;
 
-      trigArea.style.display = 'none';
-      actArea.style.display = 'block';
-
-      const elapsedMs = Math.max(0, Date.now() - state.recovery.startedAt);
-      const eH = Math.floor(elapsedMs / 3600000);
-      const eM = Math.floor((elapsedMs % 3600000) / 60000);
-      document.getElementById('rec-elapsed').textContent = `${String(eH).padStart(2,'0')} ч ${String(eM).padStart(2,'0')} мин`;
-
-      const lostKg = Math.max(0.5, state.startWeight - (state.recovery.officialWeight || state.targetWeight));
-      const fluidTarget = plan.isSameDayFight
-        ? `${Math.min(1.5, +(lostKg * 0.6).toFixed(1))} л (до боя)`
-        : `${+(lostKg * 1.2).toFixed(1)} л (за 12–18 ч)`;
-      document.getElementById('rec-fluid-goal').textContent = fluidTarget;
-
-      const steps = plan.isSameDayFight
-        ? [
-            { id: 'r1', time: '0–15 мин после весов', title: 'Изотоник / Регидрон (350–400 мл)', desc: 'Пить небольшими глотками, не залпом, чтобы вода сразу всасывалась без тяжести в желудке.' },
-            { id: 'r2', time: '15–35 мин', title: 'Быстрые чистые углеводы (50–60 г)', desc: 'Спелый банан, 1–2 ст. ложки мёда или детский фруктовый пауч. Без клетчатки и жиров.' },
-            { id: 'r3', time: '40–60 мин', title: 'Ещё 300 мл воды + лёгкий белок', desc: 'Немного белого риса (80 г) + 80 г куриной грудки или батончик без шоколадной глазури.' },
-            { id: 'r4', time: 'За 40 мин до выхода на ковёр', title: 'Стоп плотной еде и разминка', desc: 'Только пара глотков воды. Плавный разогрев до первого пота, чтобы включить нервную систему.' }
-          ]
-        : [
-            { id: 'r1', time: '0–30 мин после весов', title: 'Регидратация электролитами (600–750 мл)', desc: 'Раствор Регидрона или спортивный изотоник по 200 мл каждые 10 минут.' },
-            { id: 'r2', time: 'Через 45 минут', title: 'Первый приём углеводов + калий', desc: 'Банан, белый рис или картофельное пюре + немного соли для удержания воды в мышцах.' },
-            { id: 'r3', time: 'Через 2 часа', title: 'Полноценный белково-углеводный приём', desc: 'Куриная грудка / индейка + макароны или рис. Избегай жирного фастфуда, чтобы не нагрузить печень.' },
-            { id: 'r4', time: 'Утро дня боёв', title: 'Лёгкий завтрак за 3 часа до старта', desc: 'Овсянка или тосты с мёдом и яйцами. Контроль веса: оптимальный возврат +1.5–2.5 кг.' }
-          ];
-
-      document.getElementById('rec-steps-list').innerHTML = steps.map(s => {
-        const done = state.recovery.stepsDone.includes(s.id);
-        return `
-          <div class="meal-item rec-step ${done ? 'done' : ''}" onclick="toggleRecoveryStep('${s.id}')">
-            <div class="check-circle">
-              ${done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-            </div>
-            <div class="meal-body">
-              <div class="meal-top">
-                <div class="meal-title">${s.title}</div>
-                <div class="meal-kcal num">${s.time}</div>
+        const steps = [
+          { id: 'r1', title: '0–15 мин: Изотоник / Регидрон (350 мл)', desc: 'Мелкими глотками, не залпом.' },
+          { id: 'r2', title: 'Через 20 мин: Банан или 1–2 ложки мёда', desc: 'Быстрые углеводы без жира и клетчатки.' },
+          { id: 'r3', title: 'Через 45 мин: Ещё 300 мл воды + лёгкая еда', desc: 'Немного белого риса и курицы (или батончик).' },
+          { id: 'r4', title: 'За 40 мин до боя: Стоп еде, разминка', desc: 'Только пара глотков воды и разогрев до пота.' }
+        ];
+        document.getElementById('rec-list').innerHTML = steps.map(s => {
+          const done = state.recovery.stepsDone.includes(s.id);
+          return `
+            <div class="check-card ${done ? 'done' : ''}" onclick="toggleRec('${s.id}')">
+              <div class="circle">${done ? '✓' : ''}</div>
+              <div>
+                <div class="item-title">${s.title}</div>
+                <div class="item-desc">${s.desc}</div>
               </div>
-              <div class="meal-desc">${s.desc}</div>
             </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      }
     }
 
-    function startRecoveryProtocol() {
-      const w = parseFloat(document.getElementById('official-weight-input').value) || state.targetWeight;
-      state.recovery = {
-        active: true,
-        startedAt: Date.now(),
-        officialWeight: w,
-        stepsDone: []
-      };
-      saveState();
-      renderAll();
-    }
-
-    function toggleRecoveryStep(id) {
-      const idx = state.recovery.stepsDone.indexOf(id);
-      if (idx >= 0) state.recovery.stepsDone.splice(idx, 1);
-      else state.recovery.stepsDone.push(id);
-      saveState();
-      renderAll();
-    }
-
-    function resetRecoveryProtocol() {
-      state.recovery = { active: false, startedAt: null, officialWeight: null, stepsDone: [] };
-      saveState();
-      renderAll();
-    }
-
-    /* Interactions */
-    function switchTab(tabName) {
+    function goTab(name) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(`view-${tabName}`).classList.add('active');
-      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      document.querySelector(`.nav-tab[data-t="${name}"]`).classList.add('active');
     }
 
-    function setDayMode(mode) {
-      state.dayMode = mode;
-      saveState();
-      renderAll();
-    }
-
-    function cycleProteinVariant() {
-      state.proteinIdx = (state.proteinIdx + 1) % PROTEIN_SOURCES.length;
-      saveState();
-      renderAll();
-    }
+    function setMode(m) { state.dayMode = m; save(); render(); }
+    function nextProtein() { state.proteinIdx++; save(); render(); }
 
     function toggleMeal(id) {
-      const log = getTodayLog();
+      const log = getLog();
       const idx = log.mealsDone.indexOf(id);
-      if (idx >= 0) log.mealsDone.splice(idx, 1);
-      else log.mealsDone.push(id);
-      saveState();
-      renderAll();
+      idx >= 0 ? log.mealsDone.splice(idx, 1) : log.mealsDone.push(id);
+      save(); render();
     }
 
-    /* Cheat Modal Logic */
-    function openCheatModal() {
-      const grid = document.getElementById('cheat-presets-grid');
-      grid.innerHTML = CHEAT_PRESETS.map((p, i) => `
-        <button class="cheat-chip" onclick="addPresetCheat(${i})">
-          <div class="cheat-chip-name">${p.name}</div>
-          <div class="cheat-chip-meta num">${p.kcal} ккал • ${p.carbs}г угл ${p.salt ? '<span class="salt-tag">• Соль</span>' : ''}</div>
+    function addWater(ml) {
+      const log = getLog();
+      log.quickWaterMl = Math.max(0, (log.quickWaterMl || 0) + ml);
+      save(); render();
+    }
+
+    function toggleWaterDrawer() {
+      const d = document.getElementById('water-drawer');
+      d.classList.toggle('open');
+      if (d.classList.contains('open') && !getLog().waterSlots.length) buildWaterSlots();
+    }
+
+    function buildWaterSlots() {
+      const plan = calcPlan();
+      const log = getLog();
+      const totalMl = Math.round(plan.waterL * 1000);
+      const count = 6;
+      const portion = Math.round((totalMl / count) / 25) * 25;
+      const times = ['08:00', '10:30', '13:00', '15:30', '18:00', '20:00'];
+      log.waterSlots = times.map((t, i) => ({
+        time: t,
+        ml: i === count - 1 ? Math.max(150, totalMl - portion * (count - 1)) : portion,
+        done: false
+      }));
+      log.quickWaterMl = 0;
+      save(); render();
+    }
+
+    function toggleSlot(i) {
+      const log = getLog();
+      if (log.waterSlots[i]) {
+        log.waterSlots[i].done = !log.waterSlots[i].done;
+        save(); render();
+      }
+    }
+
+    function openCheat() {
+      document.getElementById('cheat-grid').innerHTML = CHEATS.map((c, i) => `
+        <button class="cheat-btn" onclick="pickCheat(${i})">
+          <div style="font-weight:600; font-size:13px;">${c.name}</div>
+          <div class="num" style="font-size:11.5px; color:var(--muted); margin-top:2px;">+${c.kcal} ккал ${c.salt ? '• соль' : ''}</div>
         </button>
       `).join('');
-      document.getElementById('cheat-modal').classList.add('open');
+      document.getElementById('modal-cheat').classList.add('open');
     }
 
-    function addPresetCheat(idx) {
-      const p = CHEAT_PRESETS[idx];
-      recordCheat(p.name, p.kcal, p.carbs, p.salt);
-      closeModal('cheat-modal');
+    function pickCheat(i) {
+      const c = CHEATS[i];
+      getLog().cheats.push({ name: c.name, kcal: c.kcal, carbs: c.carbs, salt: c.salt });
+      save(); closeModal('modal-cheat'); render();
     }
 
-    function submitCustomCheat() {
-      const name = document.getElementById('custom-cheat-name').value.trim() || 'Внеплановый перекус';
-      const kcal = Math.max(20, parseInt(document.getElementById('custom-cheat-kcal').value, 10) || 250);
-      const carbs = Math.max(0, parseInt(document.getElementById('custom-cheat-carbs').value, 10) || 30);
-      const salt = document.getElementById('custom-cheat-salt').checked;
-
-      recordCheat(name, kcal, carbs, salt);
-      document.getElementById('custom-cheat-name').value = '';
-      document.getElementById('custom-cheat-kcal').value = '';
-      document.getElementById('custom-cheat-carbs').value = '';
-      document.getElementById('custom-cheat-salt').checked = false;
-      closeModal('cheat-modal');
+    function addCustomCheat() {
+      const name = document.getElementById('c-name').value.trim() || 'Перекус';
+      const kcal = Math.max(50, parseInt(document.getElementById('c-kcal').value, 10) || 300);
+      const salt = document.getElementById('c-salt').checked;
+      getLog().cheats.push({ name, kcal, carbs: Math.round(kcal * 0.12), salt });
+      document.getElementById('c-name').value = '';
+      document.getElementById('c-kcal').value = '';
+      document.getElementById('c-salt').checked = false;
+      save(); closeModal('modal-cheat'); render();
     }
 
-    function recordCheat(name, kcal, carbs, salt) {
-      const log = getTodayLog();
-      const now = new Date();
-      const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-      log.cheats.push({ name, kcal, carbs, salt, time });
-      saveState();
-      renderAll();
+    function clearCheats() {
+      getLog().cheats = [];
+      save(); render();
     }
 
-    function removeCheat(idx) {
-      const log = getTodayLog();
-      log.cheats.splice(idx, 1);
-      saveState();
-      renderAll();
+    function logWeight() {
+      const val = parseFloat(document.getElementById('w-input').value);
+      const period = document.getElementById('w-period').value;
+      if (isNaN(val) || val < 30) return;
+
+      const d = todayStr();
+      let row = state.weights.find(x => x.date === d);
+      if (!row) {
+        row = { date: d, morning: null, evening: null };
+        state.weights.push(row);
+      }
+      row[period] = val;
+      document.getElementById('w-input').value = '';
+      save(); render();
     }
 
-    /* Settings Modal Logic */
-    function openSettingsModal() {
-      document.getElementById('set-start-weight').value = state.startWeight;
-      document.getElementById('set-target-weight').value = state.targetWeight;
-      document.getElementById('set-weighin-dt').value = state.weighInISO;
-      document.getElementById('set-fight-gap').value = String(state.fightGapHours);
-      document.getElementById('settings-modal').classList.add('open');
+    function delWeight(d) {
+      state.weights = state.weights.filter(x => x.date !== d);
+      save(); render();
+    }
+
+    function startRecovery() {
+      state.recovery = { active: true, startedAt: Date.now(), stepsDone: [] };
+      save(); render();
+    }
+
+    function toggleRec(id) {
+      const idx = state.recovery.stepsDone.indexOf(id);
+      idx >= 0 ? state.recovery.stepsDone.splice(idx, 1) : state.recovery.stepsDone.push(id);
+      save(); render();
+    }
+
+    function stopRecovery() {
+      state.recovery = { active: false, startedAt: null, stepsDone: [] };
+      save(); render();
+    }
+
+    function openSettings() {
+      document.getElementById('s-start').value = state.startWeight;
+      document.getElementById('s-target').value = state.targetWeight;
+      document.getElementById('s-date').value = state.weighInISO;
+      document.getElementById('s-gap').value = String(state.fightGapHours);
+      document.getElementById('modal-settings').classList.add('open');
     }
 
     function saveSettings() {
-      const sw = parseFloat(document.getElementById('set-start-weight').value);
-      const tw = parseFloat(document.getElementById('set-target-weight').value);
-      const dt = document.getElementById('set-weighin-dt').value;
-      const gap = parseInt(document.getElementById('set-fight-gap').value, 10);
-
+      const sw = parseFloat(document.getElementById('s-start').value);
+      const tw = parseFloat(document.getElementById('s-target').value);
+      const dt = document.getElementById('s-date').value;
+      const gap = parseInt(document.getElementById('s-gap').value, 10);
       if (!isNaN(sw) && sw > 30) state.startWeight = sw;
       if (!isNaN(tw) && tw > 30) state.targetWeight = tw;
       if (dt) state.weighInISO = dt;
       if (!isNaN(gap)) state.fightGapHours = gap;
-
-      saveState();
-      closeModal('settings-modal');
-      renderAll();
+      save(); closeModal('modal-settings'); render();
     }
 
-    function resetAllData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = JSON.parse(JSON.stringify(defaultState));
-      state.weighInISO = getDefaultWeighInISO();
-      state.weights = [{ date: todayKey(), morning: state.startWeight, evening: null }];
-      saveState();
-      closeModal('settings-modal');
-      renderAll();
+    function resetAll() {
+      localStorage.removeItem(KEY);
+      state = JSON.parse(JSON.stringify(baseState));
+      state.weighInISO = defaultWeighIn();
+      state.weights = [{ date: todayStr(), morning: state.startWeight, evening: null }];
+      save(); closeModal('modal-settings'); render();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
 
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    // Init & Live Timer
-    renderAll();
-    setInterval(renderAll, 30000);
+    render();
+    setInterval(render, 30000);
   </script>
 </body>
-            </html>
+</html>
